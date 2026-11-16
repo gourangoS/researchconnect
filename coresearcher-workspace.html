@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study workspace - ResearchConnect</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="layout">
+
+        <aside class="sidebar">
+            <div class="brand">ResearchConnect</div>
+            <p class="muted">Workspace: <span class="badge">Co-researcher</span></p>
+
+            <nav>
+                <ul>
+                    <li><a href="coresearcher-studies.html">Assigned Studies</a></li>
+                </ul>
+            </nav>
+
+            <p>
+                <a href="#">Help &amp; support</a><br>
+                <a href="index.html">Back to website</a>
+            </p>
+
+            <hr>
+
+            <p>
+                <strong>Tanvir Ahmed</strong><br>
+                <span class="muted">Co-researcher</span>
+            </p>
+            <a href="login.html">Log out</a>
+        </aside>
+
+        <main>
+            <p class="muted">Co-researcher workspace / Assigned Studies</p>
+
+            <h1>Sleep &amp; Student Wellbeing</h1>
+            <p class="muted">Dr. Farhana Rahman · In person · AIUB Research Lab · 2–13 Nov 2026</p>
+
+            <p class="note"><strong>Limited-access study workspace.</strong> View applicants, record attendance and upload documents for Researcher review. Only Dr. Farhana Rahman can Edit this study or Accept/Reject applicants.</p>
+
+            <section class="grid">
+                <div class="stat">
+                    <span class="muted">Applicants</span>
+                    <strong>24</strong>
+                    <span class="muted">View-only recruitment list</span>
+                </div>
+                <div class="stat">
+                    <span class="muted">Confirmed participants</span>
+                    <strong>8</strong>
+                    <span class="muted">Selected by the study owner</span>
+                </div>
+                <div class="stat">
+                    <span class="muted">Study attendance</span>
+                    <strong>3 / 8</strong>
+                    <span class="muted">3 present · 1 absent · 4 unmarked</span>
+                </div>
+            </section>
+
+            <h2>Applicants &amp; attendance</h2>
+            <p class="muted">Attendance session: Study session · AIUB Research Lab</p>
+
+            <form>
+                <input type="search" placeholder="Search applicants by name">
+
+                <select name="participation">
+                    <option>All applicants</option>
+                    <option>Confirmed</option>
+                    <option>Awaiting decision</option>
+                </select>
+
+                <select name="attendance">
+                    <option>All attendance</option>
+                    <option>Present</option>
+                    <option>Absent</option>
+                    <option>Not marked</option>
+                </select>
+            </form>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Applicant</th>
+                        <th>Participation</th>
+                        <th>Attendance</th>
+                        <th>Coordination</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Fahmida Akter</strong></td>
+                        <td>Confirmed</td>
+                        <td><span class="badge present">Present</span></td>
+                        <td><button>Mark Attendance</button></td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Sabbir Ahmed</strong></td>
+                        <td>Confirmed</td>
+                        <td><span class="badge present">Present</span></td>
+                        <td><button>Mark Attendance</button></td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Maliha Rahman</strong></td>
+                        <td>Confirmed</td>
+                        <td><span class="badge absent">Absent</span></td>
+                        <td><button>Mark Attendance</button></td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Imran Hossain</strong></td>
+                        <td>Confirmed</td>
+                        <td><span class="badge notmarked">Not marked</span></td>
+                        <td><button>Mark Attendance</button></td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Nusrat Jahan</strong></td>
+                        <td>Awaiting decision</td>
+                        <td><span class="badge pending">Not scheduled</span></td>
+                        <td></td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Rakib Hasan</strong></td>
+                        <td>Awaiting decision</td>
+                        <td><span class="badge pending">Not scheduled</span></td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p class="muted">Showing 6 of 24 applicants. Attendance is available for confirmed participants only.</p>
+
+            <form action="#" method="post" enctype="multipart/form-data" class="card">
+                <h2>Study documents</h2>
+                <p class="muted">Upload abstracts, reference papers and supporting files for Dr. Farhana Rahman to review.</p>
+
+                <label for="f">Document file</label>
+                <input type="file" id="f" name="file">
+
+                <label for="dt">Document type</label>
+                <select id="dt" name="type">
+                    <option>Abstract</option>
+                    <option>Reference paper</option>
+                    <option>Other</option>
+                </select>
+
+                <p class="muted">Dr. Farhana Rahman will review each document before it is approved.</p>
+                <button class="primary" type="submit">Submit for review</button>
+            </form>
+
+            <footer>
+                &copy; 2026 ResearchConnect &middot;
+                American International University-Bangladesh (AIUB) &middot;
+                <a href="#">Privacy</a> &middot;
+                <a href="#">Terms</a> &middot;
+                <a href="#">Support</a>
+            </footer>
+        </main>
+
+    </div>
+</body>
+
+</html>

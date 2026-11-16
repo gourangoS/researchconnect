@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Study - ResearchConnect</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="layout">
+
+        <aside class="sidebar pro">
+            <div class="logo-row">
+                <div class="logo-mark">RC</div>
+                <span class="brand">ResearchConnect</span>
+            </div>
+
+            <p class="side-label">WORKSPACE</p>
+            <span class="role-pill">Researcher</span>
+
+            <nav class="side-menu">
+                <ul>
+                    <li><a href="researcher-dashboard.html">Dashboard</a></li>
+                    <li><a href="create-study.html" class="active">Create Study</a></li>
+                    <li><a href="study-documents.html">Study documents</a></li>
+                    <li><a href="applicants.html">Applicants</a></li>
+                    <li><a href="co-researchers.html">Co-researchers</a></li>
+                </ul>
+            </nav>
+
+            <div class="side-bottom">
+                <p class="side-links">
+                    <a href="#">Help &amp; support</a>
+                    <a href="index.html">Back to website &nearr;</a>
+                </p>
+
+                <div class="user-box">
+                    <span class="avatar">FR</span>
+                    <div>
+                        <strong>Dr. Farhana Rahman</strong>
+                        <span class="muted">Researcher</span>
+                    </div>
+                </div>
+
+                <a href="login.html">Log out</a>
+            </div>
+        </aside>
+
+        <div class="content">
+
+            <header class="page-top">
+                <span class="muted">Researcher workspace / Create Study</span>
+                <span class="muted">16 October 2026</span>
+            </header>
+
+            <main class="dash-main study-main">
+
+                <h1>Create a study</h1>
+                <p class="muted intro">Tell participants what your research is about and what taking part involves. Once submitted, Admin will review the title and description before the study becomes visible.</p>
+
+                <div class="info-banner">
+                    <span class="info-icon">i</span>
+                    <div>
+                        <strong>Submit for approval</strong>
+                        <p class="muted">Admin will review the title and description before the study becomes visible to participants.</p>
+                    </div>
+                </div>
+
+                <form action="#" method="post" class="study-layout">
+
+                    <div class="form-col">
+
+                        <section class="form-card">
+                            <h2>Study essentials</h2>
+                            <p class="muted">Clear, specific details help participants find the right study.</p>
+
+                            <label for="t">Study title *</label>
+                            <input id="t" name="title" placeholder="Campus Belonging &amp; Student Life" required>
+
+                            <label for="c">Research category *</label>
+                            <select id="c" name="category">
+                                <option>Social Sciences</option>
+                                <option>Psychology</option>
+                                <option>Education</option>
+                                <option>Neuroscience</option>
+                                <option>Health</option>
+                                <option>Technology</option>
+                            </select>
+
+                            <label for="s">Study summary *</label>
+                            <textarea id="s" name="summary" rows="4" placeholder="Help us understand how university students build a sense of belonging on campus. This study explores everyday social experiences and their connection to wellbeing." required></textarea>
+                        </section>
+
+                        <section class="form-card">
+                            <h2>Eligibility &amp; participation</h2>
+                            <p class="muted">Tell participants who can join and what to expect.</p>
+
+                            <label for="e">Who can participate? *</label>
+                            <textarea id="e" name="eligibility" rows="3" placeholder="Current university students aged 18 or older. Participants must be able to complete a survey in English. No previous research experience is needed." required></textarea>
+
+                            <div class="form-row">
+                                <div>
+                                    <label for="tc">Time commitment *</label>
+                                    <input id="tc" name="time" placeholder="25 minutes" required>
+                                </div>
+
+                                <div>
+                                    <label for="n">Participants needed *</label>
+                                    <input type="number" id="n" name="participants" min="1" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div>
+                                    <label for="cp">Compensation</label>
+                                    <input id="cp" name="compensation" placeholder="৳300 bKash">
+                                </div>
+
+                                <div>
+                                    <label for="l">Location *</label>
+                                    <input id="l" name="location" placeholder="AIUB Research Lab" required>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="form-card">
+                            <h2>Schedule &amp; researcher information</h2>
+                            <p class="muted">Set the study dates and contact details.</p>
+
+                            <div class="form-row">
+                                <div>
+                                    <label for="sd">Study start date *</label>
+                                    <input type="date" id="sd" name="start" required>
+                                </div>
+
+                                <div>
+                                    <label for="ed">Study end date *</label>
+                                    <input type="date" id="ed" name="end" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div>
+                                    <label for="lr">Lead researcher</label>
+                                    <input id="lr" name="lead" value="Dr. Farhana Rahman">
+                                </div>
+
+                                <div>
+                                    <label for="ce">Contact email *</label>
+                                    <input type="email" id="ce" name="contact" value="farhana.rahman@aiub.edu" required>
+                                </div>
+                            </div>
+                        </section>
+
+                        <label class="confirm-row">
+                            <input type="checkbox" name="ethics" required>
+                            I confirm that these details are accurate and this study meets my institution's research ethics requirements.
+                        </label>
+
+                        <div class="submit-bar">
+                            <a class="btn" href="researcher-dashboard.html">Cancel</a>
+                            <button class="primary" type="submit">Submit for approval</button>
+                        </div>
+
+                    </div>
+
+                    <aside class="side-col">
+
+                        <div class="form-card">
+                            <h3>Before you submit</h3>
+                            <ul class="check-items">
+                                <li>Use a descriptive title</li>
+                                <li>Explain the time commitment</li>
+                                <li>List eligibility clearly</li>
+                                <li>Include contact details</li>
+                            </ul>
+                        </div>
+
+                        <div class="form-card">
+                            <h3>Study owner</h3>
+                            <p><strong>Dr. Farhana Rahman</strong></p>
+                            <p class="muted">American International University-Bangladesh (AIUB)<br>Department of Psychology</p>
+                            <p class="muted">You can add co-researchers after publishing. Application decisions remain with you.</p>
+                        </div>
+
+                        <div class="note admin-note">
+                            <strong>Admin approval</strong>
+                            <p class="muted">A new study requires Admin to check the title and description are valid, not spam or fake. Your document uploads publish directly; this submission is for study visibility only.</p>
+                        </div>
+
+                    </aside>
+
+                </form>
+
+                <footer>
+                    &copy; 2026 ResearchConnect &middot;
+                    American International University-Bangladesh (AIUB) &middot;
+                    <a href="#">Privacy</a> &middot;
+                    <a href="#">Terms</a> &middot;
+                    <a href="#">Support</a>
+                </footer>
+
+            </main>
+        </div>
+
+    </div>
+</body>
+
+</html>

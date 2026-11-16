@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - ResearchConnect</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div class="brand">ResearchConnect</div>
+        <a href="index.html">&larr; Back to home</a>
+    </header>
+
+    <div class="login-page">
+
+        <section class="login-left">
+            <div class="logo-box">RC</div>
+
+            <h2>A place for every curious mind.</h2>
+            <p class="muted">Whether you are leading a study, lending a hand or sharing your experience, there is a place for you here. Use the role hints to choose the right account.</p>
+
+            <div class="role-info">
+                <h4>Researcher</h4>
+                <p class="muted">Submit new studies for Admin approval, review applicants and invite your research team.</p>
+            </div>
+
+            <div class="role-info">
+                <h4>Participant</h4>
+                <p class="muted">Discover studies, apply to take part and track your applications.</p>
+            </div>
+
+            <div class="role-info">
+                <h4>Co-researcher</h4>
+                <p class="muted">Upload study documents for Researcher review and coordinate attendance.</p>
+            </div>
+        </section>
+
+        <main class="login-right">
+            <div class="login-box">
+                <h1>Create your account</h1>
+                <p class="muted">Join the ResearchConnect community. It is free to get started.</p>
+
+                <form action="#" method="post">
+
+                    <fieldset>
+                        <legend>Choose your role — use the hints below</legend>
+
+                        <div class="role-grid three">
+                            <label class="role-card">
+                                <input type="radio" name="role" value="Researcher">
+                                <span>Researcher</span>
+                            </label>
+
+                            <label class="role-card">
+                                <input type="radio" name="role" value="Participant" checked>
+                                <span>Participant</span>
+                            </label>
+
+                            <label class="role-card">
+                                <input type="radio" name="role" value="Co-researcher">
+                                <span>Co-researcher</span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <h3 class="small-title">Role hints</h3>
+
+                    <div class="hint-card">
+                        <strong>Researcher</strong>
+                        <p class="muted">Use your AIUB email (@aiub.edu)</p>
+                    </div>
+
+                    <div class="hint-card">
+                        <strong>Co-researcher</strong>
+                        <p class="muted">Use your AIUB student email, e.g. 24-58434-3@student.aiub.edu</p>
+                    </div>
+
+                    <div class="hint-card">
+                        <strong>Participant</strong>
+                        <p class="muted">Use your personal Gmail</p>
+                    </div>
+
+                    <div class="two-col">
+                        <div>
+                            <label for="fn">First name *</label>
+                            <input id="fn" name="first_name" required>
+                        </div>
+
+                        <div>
+                            <label for="ln">Last name *</label>
+                            <input id="ln" name="last_name" required>
+                        </div>
+                    </div>
+
+                    <label for="em">Email address *</label>
+                    <input type="email" id="em" name="email" required>
+
+                    <label for="org">University or organization</label>
+                    <input id="org" name="organization" value="American International University-Bangladesh (AIUB)">
+
+                    <div class="two-col">
+                        <div>
+                            <label for="pw">Password *</label>
+                            <input type="password" id="pw" name="password" minlength="8" placeholder="Create a password" required>
+                        </div>
+
+                        <div>
+                            <label for="cpw">Confirm password *</label>
+                            <input type="password" id="cpw" name="confirm_password" placeholder="Re-enter password" required>
+                        </div>
+                    </div>
+
+                    <p class="muted">Use at least 8 characters, including a number and a special character.</p>
+
+                    <label class="terms">
+                        <input type="checkbox" name="terms" required>
+                        I agree to the Terms of Service and Privacy Policy, and confirm that I am at least 18 years old.
+                    </label>
+
+                    <button class="primary full" type="submit">Create account</button>
+                </form>
+
+                <p class="center muted">Already have an account? <a href="login.html">Log in</a></p>
+
+                <p class="muted">* Required fields. We only use your details to support your research experience.</p>
+            </div>
+        </main>
+
+    </div>
+
+</body>
+
+</html>

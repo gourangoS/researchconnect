@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Approve studies - ResearchConnect</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="layout">
+
+        <aside class="sidebar">
+            <div class="brand">ResearchConnect</div>
+            <p class="muted">Workspace: <span class="badge">Admin</span></p>
+
+            <nav>
+                <ul>
+                    <li><a href="admin-dashboard.html">Dashboard</a></li>
+                    <li><a href="manage-users.html">Manage Users</a></li>
+                    <li><a href="approve-studies.html" class="active">Approve studies</a></li>
+                </ul>
+            </nav>
+
+            <p>
+                <a href="#">Help &amp; support</a><br>
+                <a href="index.html">Back to website</a>
+            </p>
+
+            <hr>
+
+            <p>
+                <strong>Md. Kamal Uddin</strong><br>
+                <span class="muted">Admin</span>
+            </p>
+            <a href="login.html">Log out</a>
+        </aside>
+
+        <main>
+            <p class="muted">Admin workspace / Approve studies</p>
+
+            <h1>Approve studies</h1>
+            <p>Review study titles and descriptions for validity, then approve or reject.</p>
+
+            <section class="grid">
+                <div class="stat">
+                    <span class="muted">Total studies</span>
+                    <strong>86</strong>
+                    <span class="muted">Currently on the platform</span>
+                </div>
+                <div class="stat">
+                    <span class="muted">Awaiting approval</span>
+                    <strong>3</strong>
+                    <span class="muted">New studies submitted by researchers</span>
+                </div>
+                <div class="stat">
+                    <span class="muted">Rejected this month</span>
+                    <strong>7</strong>
+                    <span class="muted">Studies rejected by Admin this month</span>
+                </div>
+            </section>
+
+            <p class="note"><strong>Admin checks title and description validity.</strong> Admin checks only title and description for spam or fake content before approving or rejecting.</p>
+
+            <h2>Admin approval queue</h2>
+            <p class="muted">Review title and description, then approve or reject.</p>
+
+            <form>
+                <input type="search" placeholder="Search by study title or owner">
+
+                <select name="filter">
+                    <option>All studies</option>
+                    <option>Pending</option>
+                </select>
+
+                <select name="sort">
+                    <option>Pending first</option>
+                    <option>Newest first</option>
+                </select>
+            </form>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Study</th>
+                        <th>Owner</th>
+                        <th>Submitted</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <strong>Campus Belonging &amp; Student Life</strong><br>
+                            <span class='muted'>Description: Help us understand how university students build a sense of belonging on campus. This study explores everyday social experiences and their connection to wellbeing.</span>
+                        </td>
+                        <td>Dr. Farhana Rahman</td>
+                        <td>15 Oct 2026</td>
+                        <td><span class="badge pending">Pending</span></td>
+                        <td>
+                            <button class="primary">Approve</button>
+                            <button class="danger">Reject</button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <strong>Win a Free Phone Today</strong><br>
+                            <span class='muted'>Description: Enter now to win a free phone and share this offer with your friends.</span>
+                        </td>
+                        <td>Rafiul Islam</td>
+                        <td>15 Oct 2026</td>
+                        <td><span class="badge pending">Pending</span></td>
+                        <td>
+                            <button class="primary">Approve</button>
+                            <button class="danger">Reject</button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <strong>Exclusive Trading Signals</strong><br>
+                            <span class='muted'>Description: Get exclusive trading signals and premium market alerts every morning.</span>
+                        </td>
+                        <td>Rafiul Islam</td>
+                        <td>14 Oct 2026</td>
+                        <td><span class="badge pending">Pending</span></td>
+                        <td>
+                            <button class="primary">Approve</button>
+                            <button class="danger">Reject</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p class="muted">Showing 1–3 of 3 pending studies. Approving a study publishes it to the directory. Rejecting a study keeps it hidden until the researcher revises and resubmits.</p>
+
+            <footer>
+                &copy; 2026 ResearchConnect &middot;
+                American International University-Bangladesh (AIUB) &middot;
+                <a href="#">Privacy</a> &middot;
+                <a href="#">Terms</a> &middot;
+                <a href="#">Support</a>
+            </footer>
+        </main>
+
+    </div>
+</body>
+
+</html>

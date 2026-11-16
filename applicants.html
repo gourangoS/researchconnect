@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Applicants - ResearchConnect</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="layout">
+
+        <aside class="sidebar pro">
+            <div class="logo-row">
+                <div class="logo-mark">RC</div>
+                <span class="brand">ResearchConnect</span>
+            </div>
+
+            <p class="side-label">WORKSPACE</p>
+            <span class="role-pill">Researcher</span>
+
+            <nav class="side-menu">
+                <ul>
+                    <li><a href="researcher-dashboard.html">Dashboard</a></li>
+                    <li><a href="create-study.html">Create Study</a></li>
+                    <li><a href="study-documents.html">Study documents</a></li>
+                    <li><a href="applicants.html" class="active">Applicants</a></li>
+                    <li><a href="co-researchers.html">Co-researchers</a></li>
+                </ul>
+            </nav>
+
+            <div class="side-bottom">
+                <p class="side-links">
+                    <a href="#">Help &amp; support</a>
+                    <a href="index.html">Back to website &nearr;</a>
+                </p>
+
+                <div class="user-box">
+                    <span class="avatar">FR</span>
+                    <div>
+                        <strong>Dr. Farhana Rahman</strong>
+                        <span class="muted">Researcher</span>
+                    </div>
+                </div>
+
+                <a href="login.html">Log out</a>
+            </div>
+        </aside>
+
+        <div class="content">
+
+            <header class="page-top">
+                <span class="muted">Researcher workspace / Applicants</span>
+                <span class="muted">16 October 2026</span>
+            </header>
+
+            <main class="dash-main apps-main">
+
+                <h1>Study applicants</h1>
+                <p class="muted">Review applications and decide who will take part in your study.</p>
+
+                <div class="pick-row">
+                    <div class="pick-left">
+                        <label for="st">Selected study</label>
+                        <select id="st" name="study">
+                            <option>Sleep &amp; Student Wellbeing</option>
+                            <option>Digital Learning Habits</option>
+                            <option>Memory &amp; Attention</option>
+                        </select>
+                    </div>
+
+                    <div class="pick-right">
+                        <strong>2–13 Nov 2026 · In person · AIUB Research Lab</strong>
+                        <span class="muted">Study owner: Dr. Farhana Rahman</span>
+                    </div>
+                </div>
+
+                <section class="grid">
+                    <div class="stat">
+                        <span class="muted">Total applicants</span>
+                        <strong>24</strong>
+                        <span class="muted">For this study</span>
+                    </div>
+                    <div class="stat">
+                        <span class="muted">Pending</span>
+                        <strong>12</strong>
+                        <span class="muted">Awaiting your decision</span>
+                    </div>
+                    <div class="stat">
+                        <span class="muted">Accepted</span>
+                        <strong>8</strong>
+                        <span class="muted">Ready to participate</span>
+                    </div>
+                    <div class="stat">
+                        <span class="muted">Rejected</span>
+                        <strong>4</strong>
+                        <span class="muted">Not selected for this study</span>
+                    </div>
+                </section>
+
+                <section class="card panel apps-panel">
+                    <h2>Applications</h2>
+                    <p class="muted">Participants are notified when you accept or reject their application.</p>
+
+                    <form class="toolbar">
+                        <div class="search-box">
+                            <span class="search-icon"></span>
+                            <input type="search" placeholder="Search by participant name or email">
+                        </div>
+
+                        <select name="status">
+                            <option>All statuses</option>
+                            <option>Pending</option>
+                            <option>Accepted</option>
+                            <option>Rejected</option>
+                        </select>
+
+                        <select name="sort">
+                            <option>Newest first</option>
+                            <option>Oldest first</option>
+                        </select>
+                    </form>
+
+                    <div class="table-box">
+                        <table class="studies">
+                            <thead>
+                                <tr>
+                                    <th>Participant</th>
+                                    <th>Applied</th>
+                                    <th>Eligibility</th>
+                                    <th>Status</th>
+                                    <th>Decision</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <strong>Nusrat Jahan</strong><br>
+                                        <span class="muted small">nusrat.jahan@gmail.com</span>
+                                    </td>
+                                    <td>16 Oct 2026</td>
+                                    <td>Self-confirmed</td>
+                                    <td><span class="badge pending">Pending</span></td>
+                                    <td class="decision">
+                                        <button class="primary">Accept</button>
+                                        <button class="danger soft">Reject</button>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>
+                                        <strong>Rakib Hasan</strong><br>
+                                        <span class="muted small">rakib.hasan@gmail.com</span>
+                                    </td>
+                                    <td>15 Oct 2026</td>
+                                    <td>Self-confirmed</td>
+                                    <td><span class="badge pending">Pending</span></td>
+                                    <td class="decision">
+                                        <button class="primary">Accept</button>
+                                        <button class="danger soft">Reject</button>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>
+                                        <strong>Fahmida Akter</strong><br>
+                                        <span class="muted small">fahmida.akter@gmail.com</span>
+                                    </td>
+                                    <td>14 Oct 2026</td>
+                                    <td>Self-confirmed</td>
+                                    <td><span class="badge accepted">Accepted</span></td>
+                                    <td><span class="muted small">Decision recorded</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td>
+                                        <strong>Sabbir Ahmed</strong><br>
+                                        <span class="muted small">sabbir.ahmed@gmail.com</span>
+                                    </td>
+                                    <td>14 Oct 2026</td>
+                                    <td>Self-confirmed</td>
+                                    <td><span class="badge accepted">Accepted</span></td>
+                                    <td><span class="muted small">Decision recorded</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td>
+                                        <strong>Sumaiya Khan</strong><br>
+                                        <span class="muted small">sumaiya.khan@gmail.com</span>
+                                    </td>
+                                    <td>13 Oct 2026</td>
+                                    <td>Self-confirmed</td>
+                                    <td><span class="badge rejected">Rejected</span></td>
+                                    <td><span class="muted small">Decision recorded</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td>
+                                        <strong>Mehedi Hasan</strong><br>
+                                        <span class="muted small">mehedi.hasan@gmail.com</span>
+                                    </td>
+                                    <td>13 Oct 2026</td>
+                                    <td>Self-confirmed</td>
+                                    <td><span class="badge pending">Pending</span></td>
+                                    <td class="decision">
+                                        <button class="primary">Accept</button>
+                                        <button class="danger soft">Reject</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="pager panel-foot">
+                        <span class="muted">Showing 1–6 of 24 applicants</span>
+                        <div>
+                            <button>Previous</button>
+                            <button class="primary">1</button>
+                            <button>2</button>
+                            <button>Next</button>
+                        </div>
+                    </div>
+                </section>
+
+                <p class="muted">Application decisions can only be made by you as the study owner. Co-researchers can upload documents for Researcher review but cannot Accept/Reject applicants or Edit/Delete the study.</p>
+
+                <footer>
+                    &copy; 2026 ResearchConnect &middot;
+                    American International University-Bangladesh (AIUB) &middot;
+                    <a href="#">Privacy</a> &middot;
+                    <a href="#">Terms</a> &middot;
+                    <a href="#">Support</a>
+                </footer>
+
+            </main>
+        </div>
+
+    </div>
+</body>
+
+</html>
