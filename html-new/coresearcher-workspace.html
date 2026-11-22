@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Study Workspace</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h3>ResearchConnect - Co-researcher workspace</h3>
+<!-- Menu links -->
+<div class="menu">
+<a href="coresearcher-studies.html">Assigned Studies</a>
+<a href="login.html">Log out</a>
+</div>
+<hr>
+<a href="coresearcher-studies.html">Back to assigned studies</a>
+<!-- Page heading -->
+<h1></h1>
+<p>Researcher: | Dates: | Location:</p>
+
+<!-- List -->
+<ul>
+<li>Applicants: <b></b></li>
+<li>Confirmed participants: <b></b></li>
+<li>Attendance: <b></b></li>
+</ul>
+
+<h2>Applicants and attendance</h2>
+<!-- Form -->
+<form>
+<input type="text" placeholder="Search applicants by name">
+<select name="participation"><option>All applicants</option><option>Confirmed</option><option>Awaiting decision</option></select>
+<select name="attendance"><option>All attendance</option><option>Present</option><option>Absent</option><option>Not marked</option></select>
+<button type="submit">Search</button>
+</form>
+<!-- Table -->
+<table>
+<tr><th>Applicant</th><th>Participation</th><th>Attendance</th><th>Mark attendance</th></tr>
+<tr><td></td><td></td><td></td><td><button>Present</button> <button>Absent</button></td></tr>
+<tr><td></td><td></td><td></td><td><button>Present</button> <button>Absent</button></td></tr>
+<tr><td></td><td></td><td></td><td><button>Present</button> <button>Absent</button></td></tr>
+<tr><td></td><td></td><td></td><td><button>Present</button> <button>Absent</button></td></tr>
+</table>
+
+<h2>Study documents</h2>
+<!-- Form -->
+<form action="#" method="post" enctype="multipart/form-data">
+<input type="file" name="file"><br><br>
+<label>Document type: </label>
+<select name="type">
+<option>Abstract</option>
+<option>Reference paper</option>
+<option>Other</option>
+</select><br><br>
+<button type="submit">Submit for review</button>
+</form>
+</body>
+</html>

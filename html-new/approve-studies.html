@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Approve Studies</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h3>ResearchConnect - Admin workspace</h3>
+<!-- Menu links -->
+<div class="menu">
+<a href="admin-dashboard.html">Dashboard</a> <a href="manage-users.html">Manage Users</a> <a href="approve-studies.html">Approve Studies</a>
+<a href="login.html">Log out</a>
+</div>
+<hr>
+<!-- Page heading -->
+<h1>Approve studies</h1>
+
+<!-- List -->
+<ul>
+<li>Total studies: <b></b></li>
+<li>Awaiting approval: <b></b></li>
+<li>Rejected this month: <b></b></li>
+</ul>
+
+<h2>Approval queue</h2>
+<!-- Form -->
+<form>
+<input type="text" placeholder="Search by study title or owner">
+<select name="filter"><option>All studies</option><option>Pending</option></select>
+<button type="submit">Search</button>
+</form>
+<!-- Table -->
+<table>
+<tr><th>Study</th><th>Description</th><th>Owner</th><th>Submitted</th><th>Status</th><th>Action</th></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td><button>Approve</button> <button>Reject</button></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td><button>Approve</button> <button>Reject</button></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td><button>Approve</button> <button>Reject</button></td></tr>
+</table>
+
+</body>
+</html>

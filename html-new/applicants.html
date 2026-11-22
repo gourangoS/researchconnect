@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Applicants</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h3>ResearchConnect - Researcher workspace</h3>
+<!-- Menu links -->
+<div class="menu">
+<a href="researcher-dashboard.html">Dashboard</a> <a href="create-study.html">Create Study</a> <a href="study-documents.html">Study Documents</a> <a href="applicants.html">Applicants</a> <a href="co-researchers.html">Co-researchers</a>
+<a href="login.html">Log out</a>
+</div>
+<hr>
+<!-- Page heading -->
+<h1>Study applicants</h1>
+<label>Selected study: </label><select name="study"><option>Select study</option></select>
+
+<!-- List -->
+<ul>
+<li>Total applicants: <b></b></li>
+<li>Pending: <b></b></li>
+<li>Accepted: <b></b></li>
+<li>Rejected: <b></b></li>
+</ul>
+
+<h2>Applications</h2>
+<!-- Form -->
+<form>
+<input type="text" placeholder="Search by name or email">
+<select name="status"><option>All statuses</option><option>Pending</option><option>Accepted</option><option>Rejected</option></select>
+<button type="submit">Search</button>
+</form>
+<!-- Table -->
+<table>
+<tr><th>Participant</th><th>Email</th><th>Applied</th><th>Eligibility</th><th>Status</th><th>Decision</th></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td><button>Accept</button> <button>Reject</button></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td><button>Accept</button> <button>Reject</button></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td><button>Accept</button> <button>Reject</button></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td><button>Accept</button> <button>Reject</button></td></tr>
+</table>
+
+</body>
+</html>
