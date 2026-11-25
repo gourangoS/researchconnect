@@ -29,7 +29,7 @@
 
         <nav>
             <a href="index.html">Home</a>
-            <a href="participant-studies.html">Browse Studies</a>
+            <a href="browse-studies.html">Browse Studies</a>
             <a href="#about">About</a>
             <a href="#contact">Contact</a>
         </nav>
@@ -46,14 +46,13 @@
             <h1>Your participation. The next discovery.</h1>
             <p>Connect with meaningful research. Find studies that fit your interests, or reach the people who can move your research forward.</p>
 
-            <form action="participant-studies.html" class="search-row">
-                <input type="search" name="q" placeholder="Search by topic or keyword">
+            <form action="browse-studies.html" class="search-row">
+                <input type="search" name="q" placeholder="Search by topic or keyword" aria-label="Search studies by topic or keyword">
                 <button class="primary" type="submit">Search studies</button>
             </form>
 
             <p>
-                <a class="btn primary" href="participant-studies.html">Find a study</a>
-                <a class="btn" href="create-study.html">Submit a study for approval</a>
+                <a class="btn primary" href="browse-studies.html">Find a study</a>
             </p>
 
             <p class="muted">Free to join · Real research · Your choice to participate</p>
@@ -72,7 +71,7 @@
 
         <p class="muted" style="display: flex; justify-content: space-between;">
             <span>Explore a few of the studies looking for people like you.</span>
-            <a href="participant-studies.html">Browse all studies</a>
+            <a href="browse-studies.html">Browse all studies</a>
         </p>
 
         <div class="grid">
@@ -85,10 +84,10 @@
                 <h3>Sleep &amp; Student Wellbeing</h3>
                 <p class="muted">Help us understand how sleep habits shape wellbeing and daily life for university students.</p>
                 <p class="muted">Dr. Farhana Rahman - American International University-Bangladesh (AIUB)</p>
-                <p>30 minutes · ৳500 bKash<br>2–13 Nov 2026 · AIUB Research Lab</p>
+                <p>30 minutes · ৳500 bKash<br>2-13 Nov 2026 · AIUB Research Lab</p>
                 <p>
                     <span class="badge published">Recruiting participants</span>
-                    <a class="btn" href="study-details.html">View study</a>
+                    <a class="btn" href="browse-studies.html">View study</a>
                 </p>
             </article>
 
@@ -100,10 +99,10 @@
                 <h3>Digital Learning Habits</h3>
                 <p class="muted">Share how you use digital tools to study, stay focused and learn something new.</p>
                 <p class="muted">Dr. Farhana Rahman - American International University-Bangladesh (AIUB)</p>
-                <p>45 minutes · ৳700 bKash<br>9–20 Nov 2026 · AIUB Research Lab</p>
+                <p>45 minutes · ৳700 bKash<br>9-20 Nov 2026 · AIUB Research Lab</p>
                 <p>
                     <span class="badge published">Recruiting participants</span>
-                    <a class="btn" href="study-details.html">View study</a>
+                    <a class="btn" href="browse-studies.html">View study</a>
                 </p>
             </article>
 
@@ -115,10 +114,10 @@
                 <h3>Urban Spaces &amp; Wellbeing</h3>
                 <p class="muted">Explore the connection between everyday city spaces and your sense of wellbeing.</p>
                 <p class="muted">Dr. Mahmudul Hasan - American International University-Bangladesh (AIUB)</p>
-                <p>60 minutes · ৳1,000 bKash<br>4–18 Nov 2026 · AIUB Research Lab</p>
+                <p>60 minutes · ৳1,000 bKash<br>4-18 Nov 2026 · AIUB Research Lab</p>
                 <p>
                     <span class="badge published">Recruiting participants</span>
-                    <a class="btn" href="study-details.html">View study</a>
+                    <a class="btn" href="browse-studies.html">View study</a>
                 </p>
             </article>
 
@@ -133,6 +132,48 @@
     <section class="section" id="contact">
         <h2>Contact</h2>
         <p>Email: support@researchconnect.example</p>
+
+        <form class="contact-form" action="#" method="post"
+            onsubmit="event.preventDefault(); alert('Thank you! Your message has been sent.'); this.reset();">
+
+            <div class="form-row">
+                <label for="fullname">Full Name</label>
+                <input type="text" id="fullname" name="fullname" placeholder="Your full name" >
+            </div>
+
+           <div class="form-row">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email"
+               placeholder="Your email address">
+          </div> 
+
+            <div class="form-row">
+                <label for="department">Department</label>
+                <select id="department" name="department" >
+                    <option value="">Select your department</option>
+                    <option value="cse">Computer Science &amp; Engineering (CSE)</option>
+                    <option value="eee">Electrical &amp; Electronic Engineering (EEE)</option>
+                    <option value="swe">Pharmacy</option>
+                    <option value="coe">Computer Engineering</option>
+                    <option value="bba">Business Administration (BBA)</option>
+                    <option value="english">English</option>
+                    <option value="law">Law</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <label for="subject">Subject</label>
+                <input type="text" id="subject" name="subject" placeholder="What is your message about?" >
+            </div>
+
+            <div class="form-row">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="5" placeholder="Write your message here"></textarea>
+            </div>
+
+            <button class="primary" type="submit">Send message</button>
+        </form>
     </section>
 
     <footer>

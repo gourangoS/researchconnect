@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Studies - ResearchConnect</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div class="brand">ResearchConnect</div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="browse-studies.html" class="active">Browse Studies</a>
+            <a href="index.html#about">About</a>
+            <a href="index.html#contact">Contact</a>
+        </nav>
+
+        <div>
+            <a class="btn" href="login.html">Log in</a>
+            <a class="btn primary" href="register.html">Register</a>
+        </div>
+    </header>
+
+    <main class="section">
+
+        <h1>Find your next study</h1>
+        <p class="muted intro">Explore research that matches your interests, schedule and experience.</p>
+
+        <div class="info-banner">
+            <span class="info-icon">i</span>
+            <div>
+                <strong>You are browsing as a guest.</strong>
+                <p class="muted">
+                    Review the details and eligibility of each study. To apply, please
+                    <a href="login.html">log in</a> or <a href="register.html">create a participant account</a>.
+                    Taking part is always your choice.
+                </p>
+            </div>
+        </div>
+
+        <form id="filters" class="toolbar">
+            <div class="search-box">
+                <span class="search-icon"></span>
+                <input type="search" id="study-search" name="q" placeholder="Search studies by title, topic or researcher" aria-label="Search studies by title, topic or researcher">
+            </div>
+
+            <select name="category">
+                <option>All categories</option>
+                <option>Psychology</option>
+                <option>Education</option>
+                <option>Social Sciences</option>
+                <option>Neuroscience</option>
+                <option>Health</option>
+                <option>Technology</option>
+            </select>
+
+            <select name="mode">
+                <option>In person</option>
+            </select>
+
+            <select name="compensation">
+                <option>Compensation</option>
+                <option>Under ৳500</option>
+                <option>৳500–৳1,000</option>
+            </select>
+        </form>
+
+        <div class="count-row">
+            <strong>24 studies recruiting participants</strong>
+
+            <select name="sort" form="filters" class="sort-select">
+                <option>Sort by: Most recent</option>
+                <option>Compensation</option>
+            </select>
+        </div>
+
+        <div class="study-grid">
+
+            <article class="study-card">
+                <div class="card-top">
+                    <span class="badge cat">Psychology</span>
+                    <small class="mode">In person</small>
+                </div>
+                <h3>Sleep &amp; Student Wellbeing</h3>
+                <p class="muted study-desc">Help us understand how sleep habits shape wellbeing and daily life for university students.</p>
+                <p class="muted small study-by">Dr. Farhana Rahman · American International University-Bangladesh (AIUB)</p>
+                <p class="study-meta">30 minutes · ৳500 bKash<br>2–13 Nov 2026 · AIUB Research Lab</p>
+                <div class="card-foot">
+                    <span class="badge published">Recruiting participants</span>
+                    <a class="btn" href="study-details.html">View study</a>
+                </div>
+            </article>
+
+            <article class="study-card">
+                <div class="card-top">
+                    <span class="badge cat">Education</span>
+                    <small class="mode">In person</small>
+                </div>
+                <h3>Digital Learning Habits</h3>
+                <p class="muted study-desc">Share how you use digital tools to study, stay focused and learn something new.</p>
+                <p class="muted small study-by">Dr. Farhana Rahman · American International University-Bangladesh (AIUB)</p>
+                <p class="study-meta">45 minutes · ৳700 bKash<br>9–20 Nov 2026 · AIUB Research Lab</p>
+                <div class="card-foot">
+                    <span class="badge published">Recruiting participants</span>
+                    <a class="btn" href="study-details.html">View study</a>
+                </div>
+            </article>
+
+            <article class="study-card">
+                <div class="card-top">
+                    <span class="badge cat">Social Sciences</span>
+                    <small class="mode">In person</small>
+                </div>
+                <h3>Urban Spaces &amp; Wellbeing</h3>
+                <p class="muted study-desc">Explore the connection between everyday city spaces and your sense of wellbeing.</p>
+                <p class="muted small study-by">Dr. Mahmudul Hasan · American International University-Bangladesh (AIUB)</p>
+                <p class="study-meta">60 minutes · ৳1,000 bKash<br>4–18 Nov 2026 · AIUB Research Lab</p>
+                <div class="card-foot">
+                    <span class="badge published">Recruiting participants</span>
+                    <a class="btn" href="study-details.html">View study</a>
+                </div>
+            </article>
+
+            <article class="study-card">
+                <div class="card-top">
+                    <span class="badge cat">Neuroscience</span>
+                    <small class="mode">In person</small>
+                </div>
+                <h3>Memory &amp; Attention</h3>
+                <p class="muted study-desc">Take part in simple computer-based tasks exploring memory and focused attention.</p>
+                <p class="muted small study-by">Dr. Farhana Rahman · American International University-Bangladesh (AIUB)</p>
+                <p class="study-meta">60 minutes · ৳1,000 bKash<br>16–27 Nov 2026 · AIUB Research Lab</p>
+                <div class="card-foot">
+                    <span class="badge published">Recruiting participants</span>
+                    <a class="btn" href="study-details.html">View study</a>
+                </div>
+            </article>
+
+            <article class="study-card">
+                <div class="card-top">
+                    <span class="badge cat">Health</span>
+                    <small class="mode">In person</small>
+                </div>
+                <h3>Everyday Nutrition Choices</h3>
+                <p class="muted study-desc">Tell us about the factors that influence your everyday food and nutrition choices.</p>
+                <p class="muted small study-by">Dr. Samira Akter · American International University-Bangladesh (AIUB)</p>
+                <p class="study-meta">20 minutes · ৳300 bKash<br>2–16 Nov 2026 · AIUB Research Lab</p>
+                <div class="card-foot">
+                    <span class="badge published">Recruiting participants</span>
+                    <a class="btn" href="study-details.html">View study</a>
+                </div>
+            </article>
+
+            <article class="study-card">
+                <div class="card-top">
+                    <span class="badge cat">Technology</span>
+                    <small class="mode">In person</small>
+                </div>
+                <h3>Trust in AI Assistants</h3>
+                <p class="muted study-desc">Help researchers learn how people evaluate and use AI-powered assistants.</p>
+                <p class="muted small study-by">Dr. Arif Hossain · American International University-Bangladesh (AIUB)</p>
+                <p class="study-meta">40 minutes · ৳700 bKash<br>6–20 Nov 2026 · AIUB Research Lab</p>
+                <div class="card-foot">
+                    <span class="badge published">Recruiting participants</span>
+                    <a class="btn" href="study-details.html">View study</a>
+                </div>
+            </article>
+
+        </div>
+
+        <div class="pager panel-foot">
+            <span class="muted">Showing 1–6 of 24 results</span>
+            <div>
+                <button>Previous</button>
+                <button class="primary">1</button>
+                <button>2</button>
+                <button>Next</button>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        &copy; 2026 ResearchConnect. All rights reserved.
+        <a href="#">Privacy Policy</a> &middot;
+        <a href="#">Terms of Service</a> &middot;
+        <a href="#">Accessibility</a>
+    </footer>
+
+    <script>
+        // Search: reads ?q= from the home page search and filters the cards.
+        const searchBox = document.getElementById('study-search');
+        const filtersForm = document.getElementById('filters');
+
+        function filterStudies() {
+            const term = searchBox.value.trim().toLowerCase();
+            document.querySelectorAll('.study-card').forEach(function (card) {
+                card.style.display = card.textContent.toLowerCase().includes(term) ? '' : 'none';
+            });
+        }
+
+        searchBox.value = new URLSearchParams(location.search).get('q') || '';
+        searchBox.addEventListener('input', filterStudies);
+        filtersForm.addEventListener('submit', function (e) { e.preventDefault(); });
+        filterStudies();
+    </script>
+
+</body>
+
+</html>

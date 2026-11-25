@@ -24,6 +24,10 @@
                 <ul>
                     <li><a href="participant-studies.html" class="active">Available Studies</a></li>
                     <li><a href="my-applications.html">My Applications</a></li>
+                    <li>
+                    <a href="participant_account_settings.html" class="active">
+                        Account Settings
+                    </a></li>
                 </ul>
             </nav>
 
@@ -36,7 +40,7 @@
                 <div class="user-box">
                     <span class="avatar">NJ</span>
                     <div>
-                        <strong>Nusrat Jahan</strong>
+                        <strong>Sabbir Hossain</strong>
                         <span class="muted">Participant</span>
                     </div>
                 </div>
@@ -60,7 +64,7 @@
                 <div class="info-banner">
                     <span class="info-icon">i</span>
                     <div>
-                        <strong>Welcome, Nusrat. Your perspective matters.</strong>
+                        <strong>Welcome, Sabbir. Your perspective matters.</strong>
                         <p class="muted">Review the details and eligibility before applying. Taking part is always your choice.</p>
                     </div>
                 </div>
@@ -204,6 +208,42 @@
                         <button>Next</button>
                     </div>
                 </div>
+
+                <section class="feedback-section">
+                    <h2>Feedback Studies</h2>
+                    <p class="muted">Share your experience and help us improve our research platform.</p>
+
+                    <form class="feedback-form" id="feedbackForm">
+
+                        <div class="form-group">
+                            <label for="feedbackStudy">Search Study</label>
+                            <input type="search" id="feedbackStudy"
+                                placeholder="Search the study you participated in">
+                        </div>
+
+                       <div class="form-group">
+                      <label for="feedbackRating">Rate Your Experience (1-10)</label>
+                      <input type="range" id="feedbackRating"
+                           name="rating" min="1" max="10" value="5"
+                           oninput="ratingValue.textContent = this.value">
+
+                      <span>Rating: <span id="ratingValue">5</span></span>
+                     </div>
+
+                        <div class="form-group">
+                            <label for="feedbackComment">Comments</label>
+                            <textarea id="feedbackComment" name="comment"
+                                rows="4"
+                                placeholder="Share your feedback"></textarea>
+                        </div>
+
+                        <button type="submit" class="primary">
+                            Submit Feedback
+                        </button>
+
+                    </form>
+                </section>
+
 
                 <footer>
                     &copy; 2026 ResearchConnect &middot;
