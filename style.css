@@ -2040,9 +2040,9 @@ textarea:focus {
 
 .settings-card {
     max-width: 750px;
-    margin-top: 25px;
+    width: 100%;
+    margin: 25px auto 0;
 }
-
 .settings-form {
     display: flex;
     flex-direction: column;
@@ -2103,4 +2103,84 @@ textarea:focus {
     .settings-form {
         gap: 14px;
     }
+}
+
+
+/* ---------- Validation (all pages) ---------- */
+
+/* Red error message under any field */
+.error {
+  color: red !important;
+  font-size: 13px;
+  display: block;
+  margin-top: 4px;
+}
+
+/* Keep error under the input in the index contact form grid */
+.form-row .error {
+  grid-column: 2;
+}
+
+/* Red border on any invalid input, select or textarea */
+input.invalid,
+select.invalid,
+textarea.invalid {
+  border: 1px solid red !important;
+}
+
+
+/* ---------- Search ---------- */
+
+/* "No studies found" message */
+#noResult {
+  color: #6b7280;
+  font-size: 16px;
+  margin-top: 16px;
+}
+
+
+/* ---------- Create Study ---------- */
+
+/* Submitted study card */
+.study-item {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-top: 12px;
+}
+
+/* Delete button on a study card */
+.delete-btn {
+  margin-left: 12px;
+  color: red;
+  border: 1px solid red;
+  background: white;
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+
+/* ---------- Toast message (all pages) ---------- */
+
+.toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #16a34a;
+  color: white;
+  padding: 14px 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  font-size: 15px;
+  opacity: 0;
+  transform: translateY(-20px);
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.3s;
+  z-index: 1000;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
 }

@@ -68,7 +68,7 @@
                     </div>
                 </div>
 
-                <form action="#" method="post" class="study-layout">
+                <form action="#" method="post" class="study-layout" id="studyForm" novalidate>
 
                     <div class="form-col">
 
@@ -76,51 +76,59 @@
                             <h2>Study essentials</h2>
                             <p class="muted">Clear, specific details help participants find the right study.</p>
 
-                            <label for="t">Study title *</label>
-                            <input id="t" name="title" placeholder="Campus Belonging &amp; Student Life" >
+                            <label for="title">Study title *</label>
+                            <input id="title" name="title" placeholder="Campus Belonging &amp; Student Life">
+                            <small class="error" id="titleError"></small>
 
-                            <label for="c">Research category *</label>
-                            <select id="c" name="category">
-                                <option>Social Sciences</option>
-                                <option>Psychology</option>
-                                <option>Education</option>
-                                <option>Neuroscience</option>
-                                <option>Health</option>
-                                <option>Technology</option>
+                            <label for="category">Research category *</label>
+                            <select id="category" name="category">
+                                <option value="">Select a category</option>
+                                <option value="Social Sciences">Social Sciences</option>
+                                <option value="Psychology">Psychology</option>
+                                <option value="Education">Education</option>
+                                <option value="Neuroscience">Neuroscience</option>
+                                <option value="Health">Health</option>
+                                <option value="Technology">Technology</option>
                             </select>
+                            <small class="error" id="categoryError"></small>
 
-                            <label for="s">Study summary *</label>
-                            <textarea id="s" name="summary" rows="4" placeholder="Help us understand how university students build a sense of belonging on campus. This study explores everyday social experiences and their connection to wellbeing." ></textarea>
+                            <label for="summary">Study summary *</label>
+                            <textarea id="summary" name="summary" rows="4" placeholder="Help us understand how university students build a sense of belonging on campus. This study explores everyday social experiences and their connection to wellbeing."></textarea>
+                            <small class="error" id="summaryError"></small>
                         </section>
 
                         <section class="form-card">
                             <h2>Eligibility &amp; participation</h2>
                             <p class="muted">Tell participants who can join and what to expect.</p>
 
-                            <label for="e">Who can participate? *</label>
-                            <textarea id="e" name="eligibility" rows="3" placeholder="Current university students aged 18 or older. Participants must be able to complete a survey in English. No previous research experience is needed." ></textarea>
+                            <label for="eligibility">Who can participate? *</label>
+                            <textarea id="eligibility" name="eligibility" rows="3" placeholder="Current university students aged 18 or older. Participants must be able to complete a survey in English. No previous research experience is needed."></textarea>
+                            <small class="error" id="eligibilityError"></small>
 
                             <div class="form-row">
                                 <div>
-                                    <label for="tc">Time commitment *</label>
-                                    <input id="tc" name="time" placeholder="25 minutes" >
+                                    <label for="time">Time commitment *</label>
+                                    <input id="time" name="time" placeholder="25 minutes">
+                                    <small class="error" id="timeError"></small>
                                 </div>
 
                                 <div>
-                                    <label for="n">Participants needed *</label>
-                                    <input type="number" id="n" name="participants" min="1" >
+                                    <label for="participants">Participants needed *</label>
+                                    <input type="number" id="participants" name="participants" min="1">
+                                    <small class="error" id="participantsError"></small>
                                 </div>
                             </div>
 
                             <div class="form-row">
                                 <div>
-                                    <label for="cp">Compensation</label>
-                                    <input id="cp" name="compensation" placeholder="৳300 bKash">
+                                    <label for="compensation">Compensation</label>
+                                    <input id="compensation" name="compensation" placeholder="৳300 bKash">
                                 </div>
 
                                 <div>
-                                    <label for="l">Location *</label>
-                                    <input id="l" name="location" placeholder="AIUB Research Lab" >
+                                    <label for="location">Location *</label>
+                                    <input id="location" name="location" placeholder="AIUB Research Lab">
+                                    <small class="error" id="locationError"></small>
                                 </div>
                             </div>
                         </section>
@@ -131,38 +139,48 @@
 
                             <div class="form-row">
                                 <div>
-                                    <label for="sd">Study start date *</label>
-                                    <input type="date" id="sd" name="start" >
+                                    <label for="startDate">Study start date *</label>
+                                    <input type="date" id="startDate" name="start">
+                                    <small class="error" id="startDateError"></small>
                                 </div>
 
                                 <div>
-                                    <label for="ed">Study end date *</label>
-                                    <input type="date" id="ed" name="end" >
+                                    <label for="endDate">Study end date *</label>
+                                    <input type="date" id="endDate" name="end">
+                                    <small class="error" id="endDateError"></small>
                                 </div>
                             </div>
 
                             <div class="form-row">
                                 <div>
-                                    <label for="lr">Lead researcher</label>
-                                    <input id="lr" name="lead" value="Dr. Farhana Rahman">
+                                    <label for="lead">Lead researcher</label>
+                                    <input id="lead" name="lead" value="Dr. Farhana Rahman">
                                 </div>
 
                                 <div>
-                                    <label for="ce">Contact email *</label>
-                                    <input type="email" id="ce" name="contact" value="farhana.rahman@aiub.edu" >
+                                    <label for="contactEmail">Contact email *</label>
+                                    <input type="email" id="contactEmail" name="contact" value="farhana.rahman@aiub.edu">
+                                    <small class="error" id="contactEmailError"></small>
                                 </div>
                             </div>
                         </section>
 
                         <label class="confirm-row">
-                            <input type="checkbox" name="ethics" >
+                            <input type="checkbox" id="ethics" name="ethics">
                             I confirm that these details are accurate and this study meets my institution's research ethics requirements.
                         </label>
+                        <small class="error" id="ethicsError"></small>
 
                         <div class="submit-bar">
                             <a class="btn" href="researcher-dashboard.html">Cancel</a>
                             <button class="primary" type="submit">Submit for approval</button>
                         </div>
+
+                        <section class="form-card" id="submittedSection">
+                            <h2>My submitted studies</h2>
+                            <p class="muted" id="emptyMsg">No studies submitted yet.</p>
+                            <div id="studyList"></div>
+                        </section>
 
                     </div>
 
@@ -206,6 +224,8 @@
         </div>
 
     </div>
+
+    <script src="create_study.js"></script>
 </body>
 
 </html>

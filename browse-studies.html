@@ -43,13 +43,13 @@
             </div>
         </div>
 
-        <form id="filters" class="toolbar">
+        <form id="filters" class="toolbar" novalidate>
             <div class="search-box">
                 <span class="search-icon"></span>
-                <input type="search" id="study-search" name="q" placeholder="Search studies by title, topic or researcher" aria-label="Search studies by title, topic or researcher">
+                <input type="search" id="filterSearch" name="q" placeholder="Search studies by title, topic or researcher" aria-label="Search studies by title, topic or researcher">
             </div>
 
-            <select name="category">
+            <select name="category" id="filterCategory">
                 <option>All categories</option>
                 <option>Psychology</option>
                 <option>Education</option>
@@ -59,21 +59,22 @@
                 <option>Technology</option>
             </select>
 
-            <select name="mode">
+            <select name="mode" id="filterMode">
                 <option>In person</option>
             </select>
 
-            <select name="compensation">
+            <select name="compensation" id="filterCompensation">
                 <option>Compensation</option>
                 <option>Under ৳500</option>
                 <option>৳500–৳1,000</option>
             </select>
         </form>
+        <small class="error" id="filterSearchError"></small>
 
         <div class="count-row">
-            <strong>24 studies recruiting participants</strong>
+            <strong id="countText">24 studies recruiting participants</strong>
 
-            <select name="sort" form="filters" class="sort-select">
+            <select name="sort" id="sortSelect" form="filters" class="sort-select">
                 <option>Sort by: Most recent</option>
                 <option>Compensation</option>
             </select>
@@ -173,6 +174,8 @@
 
         </div>
 
+        <p id="noResult" style="display:none">No studies found.</p>
+
         <div class="pager panel-foot">
             <span class="muted">Showing 1–6 of 24 results</span>
             <div>
@@ -192,23 +195,7 @@
         <a href="#">Accessibility</a>
     </footer>
 
-    <script>
-        // Search: reads ?q= from the home page search and filters the cards.
-        const searchBox = document.getElementById('study-search');
-        const filtersForm = document.getElementById('filters');
-
-        function filterStudies() {
-            const term = searchBox.value.trim().toLowerCase();
-            document.querySelectorAll('.study-card').forEach(function (card) {
-                card.style.display = card.textContent.toLowerCase().includes(term) ? '' : 'none';
-            });
-        }
-
-        searchBox.value = new URLSearchParams(location.search).get('q') || '';
-        searchBox.addEventListener('input', filterStudies);
-        filtersForm.addEventListener('submit', function (e) { e.preventDefault(); });
-        filterStudies();
-    </script>
+    <script src="browse_studies.js"></script>
 
 </body>
 

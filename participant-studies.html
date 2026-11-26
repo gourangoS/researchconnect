@@ -69,13 +69,13 @@
                     </div>
                 </div>
 
-                <form id="filters" class="toolbar">
+                <form id="filters" class="toolbar" novalidate>
                     <div class="search-box">
                         <span class="search-icon"></span>
-                        <input type="search" placeholder="Search studies by title, topic or researcher">
+                        <input type="search" id="filterSearch" placeholder="Search studies by title, topic or researcher">
                     </div>
 
-                    <select name="category">
+                    <select name="category" id="filterCategory">
                         <option>All categories</option>
                         <option>Psychology</option>
                         <option>Education</option>
@@ -85,21 +85,22 @@
                         <option>Technology</option>
                     </select>
 
-                    <select name="mode">
+                    <select name="mode" id="filterMode">
                         <option>In person</option>
                     </select>
 
-                    <select name="compensation">
+                    <select name="compensation" id="filterCompensation">
                         <option>Compensation</option>
                         <option>Under ৳500</option>
                         <option>৳500–৳1,000</option>
                     </select>
                 </form>
+                <small class="error" id="filterSearchError"></small>
 
                 <div class="count-row">
-                    <strong>24 studies recruiting participants</strong>
+                    <strong id="countText">24 studies recruiting participants</strong>
 
-                    <select name="sort" form="filters" class="sort-select">
+                    <select name="sort" id="sortSelect" form="filters" class="sort-select">
                         <option>Sort by: Most recent</option>
                         <option>Compensation</option>
                     </select>
@@ -199,6 +200,8 @@
 
                 </div>
 
+                <p id="noResult" style="display:none">No studies found.</p>
+
                 <div class="pager panel-foot">
                     <span class="muted">Showing 1–6 of 24 results</span>
                     <div>
@@ -213,28 +216,30 @@
                     <h2>Feedback Studies</h2>
                     <p class="muted">Share your experience and help us improve our research platform.</p>
 
-                    <form class="feedback-form" id="feedbackForm">
+                    <form class="feedback-form" id="feedbackForm" novalidate>
 
                         <div class="form-group">
                             <label for="feedbackStudy">Search Study</label>
                             <input type="search" id="feedbackStudy"
                                 placeholder="Search the study you participated in">
+                            <small class="error" id="feedbackStudyError"></small>
                         </div>
 
-                       <div class="form-group">
-                      <label for="feedbackRating">Rate Your Experience (1-10)</label>
-                      <input type="range" id="feedbackRating"
-                           name="rating" min="1" max="10" value="5"
-                           oninput="ratingValue.textContent = this.value">
+                        <div class="form-group">
+                            <label for="feedbackRating">Rate Your Experience (1-10)</label>
+                            <input type="range" id="feedbackRating"
+                                name="rating" min="1" max="10" value="5"
+                                oninput="ratingValue.textContent = this.value">
 
-                      <span>Rating: <span id="ratingValue">5</span></span>
-                     </div>
+                            <span>Rating: <span id="ratingValue">5</span></span>
+                        </div>
 
                         <div class="form-group">
                             <label for="feedbackComment">Comments</label>
                             <textarea id="feedbackComment" name="comment"
                                 rows="4"
                                 placeholder="Share your feedback"></textarea>
+                            <small class="error" id="feedbackCommentError"></small>
                         </div>
 
                         <button type="submit" class="primary">
@@ -257,6 +262,10 @@
         </div>
 
     </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="participant_studies.js"></script>
 </body>
 
 </html>

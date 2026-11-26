@@ -46,10 +46,10 @@
             <h1>Your participation. The next discovery.</h1>
             <p>Connect with meaningful research. Find studies that fit your interests, or reach the people who can move your research forward.</p>
 
-            <form action="browse-studies.html" class="search-row">
-                <input type="search" name="q" placeholder="Search by topic or keyword" aria-label="Search studies by topic or keyword">
-                <button class="primary" type="submit">Search studies</button>
-            </form>
+            <div class="search-row">
+                <input type="search" id="searchInput" name="q" placeholder="Search by topic or keyword" aria-label="Search studies by topic or keyword">
+                <button class="primary" type="button" id="searchBtn">Search studies</button>
+            </div>
 
             <p>
                 <a class="btn primary" href="browse-studies.html">Find a study</a>
@@ -76,7 +76,7 @@
 
         <div class="grid">
 
-            <article class="card">
+            <article class="card study-card">
                 <p>
                     <span class="badge">Psychology</span>
                     <small>In person</small>
@@ -91,7 +91,7 @@
                 </p>
             </article>
 
-            <article class="card">
+            <article class="card study-card">
                 <p>
                     <span class="badge">Education</span>
                     <small>In person</small>
@@ -106,7 +106,7 @@
                 </p>
             </article>
 
-            <article class="card">
+            <article class="card study-card">
                 <p>
                     <span class="badge">Social Sciences</span>
                     <small>In person</small>
@@ -122,6 +122,8 @@
             </article>
 
         </div>
+
+        <p id="noResult" style="display:none">No studies found.</p>
     </section>
 
     <section class="section" id="about">
@@ -133,23 +135,23 @@
         <h2>Contact</h2>
         <p>Email: support@researchconnect.example</p>
 
-        <form class="contact-form" action="#" method="post"
-            onsubmit="event.preventDefault(); alert('Thank you! Your message has been sent.'); this.reset();">
+        <form class="contact-form" id="contactForm" action="#" method="post" novalidate>
 
             <div class="form-row">
-                <label for="fullname">Full Name</label>
-                <input type="text" id="fullname" name="fullname" placeholder="Your full name" >
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" placeholder="Your full name">
+                <small class="error" id="nameError"></small>
             </div>
 
-           <div class="form-row">
-              <label for="email">Email Address</label>
-              <input type="email" id="email" name="email"
-               placeholder="Your email address">
-          </div> 
+            <div class="form-row">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="Your email address">
+                <small class="error" id="emailError"></small>
+            </div>
 
             <div class="form-row">
                 <label for="department">Department</label>
-                <select id="department" name="department" >
+                <select id="department" name="department">
                     <option value="">Select your department</option>
                     <option value="cse">Computer Science &amp; Engineering (CSE)</option>
                     <option value="eee">Electrical &amp; Electronic Engineering (EEE)</option>
@@ -160,17 +162,23 @@
                     <option value="law">Law</option>
                     <option value="other">Other</option>
                 </select>
+                <small class="error" id="departmentError"></small>
             </div>
 
             <div class="form-row">
                 <label for="subject">Subject</label>
-                <input type="text" id="subject" name="subject" placeholder="What is your message about?" >
+                <input type="text" id="subject" name="subject" placeholder="What is your message about?">
+                <small class="error" id="subjectError"></small>
             </div>
 
             <div class="form-row">
                 <label for="message">Message</label>
                 <textarea id="message" name="message" rows="5" placeholder="Write your message here"></textarea>
+                <small class="error" id="messageError"></small>
             </div>
+
+
+            <div class="toast" id="toast"></div>
 
             <button class="primary" type="submit">Send message</button>
         </form>
@@ -182,6 +190,8 @@
         <a href="#">Terms of Service</a> &middot;
         <a href="#">Accessibility</a>
     </footer>
+
+    <script src="script.js"></script>
 
 </body>
 
