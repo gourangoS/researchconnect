@@ -1,137 +1,105 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register - ResearchConnect</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body class="register-page">
+    <h1 id="heading">Create your account</h1>
+    <br><br>
+    <p id="description">Join the ResearchConnect community. It is free to get started</p>
+    <form id="registerForm" method="Post" onsubmit="return registerValidation()" novalidate>
+        <div class="role">
+             <label for="role">Choose Your Role</label>
+             <br><br>
+             <input type="radio" id="researcher" name="role" value="researcher">
+             <label for="researcher">Researcher</label>
+             <input type="radio" id="participant" name="role" value="participant">
+             <label for="participant">Participant</label>
+             <input type="radio" id="coresearcher" name="role" value="coresearcher">
+             <label for="coresearcher">Co-Researcher</label>
+             <br><br>
+        </div>
+       
+        <table class="role-hints">
+            <th>
+                <tr>
+                    Role hints
 
-    <header class="topbar">
-        <div class="brand">ResearchConnect</div>
-        <a href="index.html">&larr; Back to home</a>
-    </header>
+                </tr>
+            </th>
+            <tr>
+                <td>Researcher:</td>
+                <td>Use Your Aiub Email</td>
 
-    <div class="login-page">
+            </tr>
+            <tr>
+                <td>Co-Researcher:</td>
+                <td>Use Your Aiub Email</td>
+            </tr>
+            <tr>
+                <td>Participant:</td>
+                <td>Can Use Your Personal Email</td>
+            </tr>
+            
+        </table>
 
-        <section class="login-left">
-            <div class="logo-box">RC</div>
+        <div class="field">
+            <lable for="fname">First Name*:</lable>
+            <input type="text" id="fname" name="fname">
+            <lable for="lname">Last Name*:</lable>
+            <input type="text" id="lname" name="lname">
+            <br><br>
+        </div>
+        <div class="field">
+            <label for="email">Email*:</label>
+            <br><br>
+            <input type="email" id="email" name="email">
+            <br><br>
+        </div>
 
-            <h2>A place for every curious mind.</h2>
-            <p class="muted">Whether you are leading a study, lending a hand or sharing your experience, there is a place for you here. Use the role hints to choose the right account.</p>
+        <div class="organization">
+        <label for="uni">University or Organization:</label>
+        <br><br>
+        
+        <Select>
+            <option value="None">None</option>
+            <option value="AIUB">American International University-Bangladesh</option>
+        </Select>
+        <br><br>
+        </div>
 
-            <div class="role-info">
-                <h4>Researcher</h4>
-                <p class="muted">Submit new studies for Admin approval, review applicants and invite your research team.</p>
-            </div>
+        <div class="field">
+        <label for="password">Password *: <span id="forpass">(Set Strong Password)</span>
+        </label>
+        <br><br>
+        <input type="password" id="password" name="password">
+        <br><br>
+        <label for="confirm_password">Confirm Password*: <span id="forcpass">(Enter Password Again)</span>
+        </label>
+        <br><br>
+        <input type="password" id="confirm_password" name="confirm_password">
+        <br><br>
+        
+        </div>
+        <div class="field" id="checkbox">
+         <br>
+        <input type="checkbox" id="terms" name="terms">
+        <label for="terms">I agree to the Terms of Service and Privacy Policy, and confirm that I am at least 18 
+                           years old.</label>
+        <br><br>
+        <input type="submit" value="Register" id="registerButton">
+        <br><br>
+        </div>
+        
+    </form>
+    
+    <p class="login_link">Already have an account? <a href="login.html">Login here</a></p>
+    <p id="instraction">* Required fields. We only use your details to support your research experience.</p>
 
-            <div class="role-info">
-                <h4>Participant</h4>
-                <p class="muted">Discover studies, apply to take part and track your applications.</p>
-            </div>
-
-            <div class="role-info">
-                <h4>Co-researcher</h4>
-                <p class="muted">Upload study documents for Researcher review and coordinate attendance.</p>
-            </div>
-        </section>
-
-        <main class="login-right">
-            <div class="login-box">
-                <h1>Create your account</h1>
-                <p class="muted">Join the ResearchConnect community. It is free to get started.</p>
-
-                <form action="#" method="post">
-
-                    <fieldset>
-                        <legend>Choose your role — use the hints below</legend>
-
-                        <div class="role-grid three">
-                            <label class="role-card">
-                                <input type="radio" name="role" value="Researcher">
-                                <span>Researcher</span>
-                            </label>
-
-                            <label class="role-card">
-                                <input type="radio" name="role" value="Participant" checked>
-                                <span>Participant</span>
-                            </label>
-
-                            <label class="role-card">
-                                <input type="radio" name="role" value="Co-researcher">
-                                <span>Co-researcher</span>
-                            </label>
-                        </div>
-                    </fieldset>
-
-                    <h3 class="small-title">Role hints</h3>
-
-                    <div class="hint-card">
-                        <strong>Researcher</strong>
-                        <p class="muted">Use your AIUB email (@aiub.edu)</p>
-                    </div>
-
-                    <div class="hint-card">
-                        <strong>Co-researcher</strong>
-                        <p class="muted">Use your AIUB student email, e.g. 24-58434-3@student.aiub.edu</p>
-                    </div>
-
-                    <div class="hint-card">
-                        <strong>Participant</strong>
-                        <p class="muted">Use your personal Gmail</p>
-                    </div>
-
-                    <div class="two-col">
-                        <div>
-                            <label for="fn">First name *</label>
-                            <input id="fn" name="first_name" required>
-                        </div>
-
-                        <div>
-                            <label for="ln">Last name *</label>
-                            <input id="ln" name="last_name" required>
-                        </div>
-                    </div>
-
-                    <label for="em">Email address *</label>
-                    <input type="email" id="em" name="email" required>
-
-                    <label for="org">University or organization</label>
-                    <input id="org" name="organization" value="American International University-Bangladesh (AIUB)">
-
-                    <div class="two-col">
-                        <div>
-                            <label for="pw">Password *</label>
-                            <input type="password" id="pw" name="password" minlength="8" placeholder="Create a password" required>
-                        </div>
-
-                        <div>
-                            <label for="cpw">Confirm password *</label>
-                            <input type="password" id="cpw" name="confirm_password" placeholder="Re-enter password" required>
-                        </div>
-                    </div>
-
-                    <p class="muted">Use at least 8 characters, including a number and a special character.</p>
-
-                    <label class="terms">
-                        <input type="checkbox" name="terms" required>
-                        I agree to the Terms of Service and Privacy Policy, and confirm that I am at least 18 years old.
-                    </label>
-
-                    <button class="primary full" type="submit">Create account</button>
-                </form>
-
-                <p class="center muted">Already have an account? <a href="login.html">Log in</a></p>
-
-                <p class="muted">* Required fields. We only use your details to support your research experience.</p>
-            </div>
-        </main>
-
-    </div>
-
+    <script src="script.js"></script>
 </body>
 
 </html>

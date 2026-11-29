@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Study Approval - ResearchConnect</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="approval-page">
+
+    <h1 id="approvalHeading">Study Approval Form</h1>
+
+    <p id="approvalDescription">
+        Review submitted studies and make an approval decision.
+    </p>
+
+    <form id="approvalForm" method="Post" onsubmit="return study_approval_validation()" novalidate>
+
+        <div class="field">
+            <label for="approval_study_id">Study ID*:</label>
+            <br><br>
+            <input type="text" id="approval_study_id" name="study_id">
+            <br><br>
+        </div>
+
+        <div class="field">
+            <label for="approval_study_title">Study Title*:</label>
+            <br><br>
+            <input type="text" id="approval_study_title" name="study_title">
+            <br><br>
+        </div>
+
+        <div class="field">
+            <label for="researcher_name">Researcher Name*:</label>
+            <br><br>
+            <input type="text" id="researcher_name" name="researcher_name">
+            <br><br>
+        </div>
+
+        <div class="field">
+            <label for="approval_decision">Approval Decision*:</label>
+            <br><br>
+
+            <select id="approval_decision" name="approval_decision">
+                <option value="">Select Decision</option>
+                <option value="Pending">Pending</option>
+                <option value="Approved">Approved</option>
+                <option value="Rejected">Rejected</option>
+            </select>
+
+            <br><br>
+        </div>
+
+        <div class="field">
+            <label for="admin_comments">Admin Comments:</label>
+            <br><br>
+            <input type="text" id="admin_comments" name="admin_comments">
+            <br><br>
+        </div>
+
+        <div class="field">
+            <input type="submit" value="Submit Approval" id="approvalButton">
+            <br><br>
+        </div>
+
+    </form>
+
+    <p id="approvalInstruction">
+        Only valid and appropriate research studies should be approved.
+    </p>
+    <script src="script.js"></script>
+
+</body>
+</html>

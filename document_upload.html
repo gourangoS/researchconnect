@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Document Upload - ResearchConnect</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="upload-page">
+
+    <h1 id="uploadHeading">Study Document Upload</h1>
+
+    <p id="uploadDescription">
+        Upload your research documents for the selected study.
+    </p>
+
+    <form id="uploadForm" method="Post" onsubmit="return document_upload_validation()" novalidate>
+
+        <div class="field">
+            <label for="upload_study_id">Study ID*:</label>
+            <br><br>
+            <input type="text" id="upload_study_id" name="study_id">
+            <br><br>
+        </div>
+
+        <div class="field">
+            <label for="document_title">Document Title*:</label>
+            <br><br>
+            <input type="text" id="document_title" name="document_title">
+            <br><br>
+        </div>
+
+        <div class="field">
+            <label for="document_type">Document Type*:</label>
+            <br><br>
+
+            <select id="document_type" name="document_type">
+                <option value="">Select Document Type</option>
+                <option value="Abstract">Abstract</option>
+                <option value="Reference Paper">Reference Paper</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <br><br>
+        </div>
+
+        <div class="field">
+            <label for="document_description">Document Description:</label>
+            <br><br>
+            <input type="text" id="document_description" name="document_description">
+            <br><br>
+        </div>
+
+        <div class="field">
+            <label for="document_file">Upload File*:</label>
+            <br><br>
+            <input type="file" id="document_file" name="document_file">
+            <br><br>
+        </div>
+
+        <div class="field">
+            <input type="submit" value="Upload Document" id="uploadButton">
+            <br><br>
+        </div>
+
+    </form>
+
+    <p id="uploadInstruction">
+        Supported document types include Abstract, Reference Paper and Other.
+    </p>
+    <script src="script.js"></script>
+
+</body>
+</html>
