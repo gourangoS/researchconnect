@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Studies - ResearchConnect</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="layout">
+
+        <aside class="sidebar pro">
+            <div class="logo-row">
+                <div class="logo-mark">RC</div>
+                <span class="brand">ResearchConnect</span>
+            </div>
+
+            <p class="side-label">WORKSPACE</p>
+            <span class="role-pill">Participant</span>
+
+            <nav class="side-menu">
+                <ul>
+                    <li><a href="participant-studies.html" class="active">Available Studies</a></li>
+                    <li><a href="my-applications.html">My Applications</a></li>
+                    <li>
+                    <a href="participant_account_settings.html" class="active">
+                        Account Settings
+                    </a></li>
+                </ul>
+            </nav>
+
+            <div class="side-bottom">
+                <p class="side-links">
+                    <a href="#">Help &amp; support</a>
+                    <a href="index.html">Back to website &nearr;</a>
+                </p>
+
+                <div class="user-box">
+                    <span class="avatar">NJ</span>
+                    <div>
+                        <strong>Sabbir Hossain</strong>
+                        <span class="muted">Participant</span>
+                    </div>
+                </div>
+
+                <a href="login.html">Log out</a>
+            </div>
+        </aside>
+
+        <div class="content">
+
+            <header class="page-top">
+                <span class="muted">Participant workspace / Available Studies</span>
+                <span class="muted">16 October 2026</span>
+            </header>
+
+            <main class="dash-main part-main">
+
+                <h1>Find your next study</h1>
+                <p class="muted intro">Explore research that matches your interests, schedule and experience.</p>
+
+                <div class="info-banner">
+                    <span class="info-icon">i</span>
+                    <div>
+                        <strong>Welcome, Sabbir. Your perspective matters.</strong>
+                        <p class="muted">Review the details and eligibility before applying. Taking part is always your choice.</p>
+                    </div>
+                </div>
+
+                <form id="filters" class="toolbar" novalidate>
+                    <div class="search-box">
+                        <span class="search-icon"></span>
+                        <input type="search" id="filterSearch" placeholder="Search studies by title, topic or researcher">
+                    </div>
+
+                    <select name="category" id="filterCategory">
+                        <option>All categories</option>
+                        <option>Psychology</option>
+                        <option>Education</option>
+                        <option>Social Sciences</option>
+                        <option>Neuroscience</option>
+                        <option>Health</option>
+                        <option>Technology</option>
+                    </select>
+
+                    <select name="mode" id="filterMode">
+                        <option>In person</option>
+                    </select>
+
+                    <select name="compensation" id="filterCompensation">
+                        <option>Compensation</option>
+                        <option>Under ৳500</option>
+                        <option>৳500–৳1,000</option>
+                    </select>
+                </form>
+                <small class="error" id="filterSearchError"></small>
+
+                <div class="count-row">
+                    <strong id="countText">24 studies recruiting participants</strong>
+
+                    <select name="sort" id="sortSelect" form="filters" class="sort-select">
+                        <option>Sort by: Most recent</option>
+                        <option>Compensation</option>
+                    </select>
+                </div>
+
+                <div class="study-grid">
+
+                    <article class="study-card">
+                        <div class="card-top">
+                            <span class="badge cat">Psychology</span>
+                            <small class="mode">In person</small>
+                        </div>
+                        <h3>Sleep &amp; Student Wellbeing</h3>
+                        <p class="muted study-desc">Help us understand how sleep habits shape wellbeing and daily life for university students.</p>
+                        <p class="muted small study-by">Dr. Farhana Rahman · American International University-Bangladesh (AIUB)</p>
+                        <p class="study-meta">30 minutes · ৳500 bKash<br>2–13 Nov 2026 · AIUB Research Lab</p>
+                        <div class="card-foot">
+                            <span class="badge pending">Pending</span>
+                            <a class="btn" href="study-details.html">View study</a>
+                        </div>
+                    </article>
+
+                    <article class="study-card">
+                        <div class="card-top">
+                            <span class="badge cat">Education</span>
+                            <small class="mode">In person</small>
+                        </div>
+                        <h3>Digital Learning Habits</h3>
+                        <p class="muted study-desc">Share how you use digital tools to study, stay focused and learn something new.</p>
+                        <p class="muted small study-by">Dr. Farhana Rahman · American International University-Bangladesh (AIUB)</p>
+                        <p class="study-meta">45 minutes · ৳700 bKash<br>9–20 Nov 2026 · AIUB Research Lab</p>
+                        <div class="card-foot">
+                            <span class="badge accepted">Accepted</span>
+                            <a class="btn" href="study-details.html">View study</a>
+                        </div>
+                    </article>
+
+                    <article class="study-card">
+                        <div class="card-top">
+                            <span class="badge cat">Social Sciences</span>
+                            <small class="mode">In person</small>
+                        </div>
+                        <h3>Urban Spaces &amp; Wellbeing</h3>
+                        <p class="muted study-desc">Explore the connection between everyday city spaces and your sense of wellbeing.</p>
+                        <p class="muted small study-by">Dr. Mahmudul Hasan · American International University-Bangladesh (AIUB)</p>
+                        <p class="study-meta">60 minutes · ৳1,000 bKash<br>4–18 Nov 2026 · AIUB Research Lab</p>
+                        <div class="card-foot">
+                            <span class="badge rejected">Rejected</span>
+                            <a class="btn" href="study-details.html">View study</a>
+                        </div>
+                    </article>
+
+                    <article class="study-card">
+                        <div class="card-top">
+                            <span class="badge cat">Neuroscience</span>
+                            <small class="mode">In person</small>
+                        </div>
+                        <h3>Memory &amp; Attention</h3>
+                        <p class="muted study-desc">Take part in simple computer-based tasks exploring memory and focused attention.</p>
+                        <p class="muted small study-by">Dr. Farhana Rahman · American International University-Bangladesh (AIUB)</p>
+                        <p class="study-meta">60 minutes · ৳1,000 bKash<br>16–27 Nov 2026 · AIUB Research Lab</p>
+                        <div class="card-foot">
+                            <span class="badge published">Recruiting participants</span>
+                            <a class="btn" href="study-details.html">Apply</a>
+                        </div>
+                    </article>
+
+                    <article class="study-card">
+                        <div class="card-top">
+                            <span class="badge cat">Health</span>
+                            <small class="mode">In person</small>
+                        </div>
+                        <h3>Everyday Nutrition Choices</h3>
+                        <p class="muted study-desc">Tell us about the factors that influence your everyday food and nutrition choices.</p>
+                        <p class="muted small study-by">Dr. Samira Akter · American International University-Bangladesh (AIUB)</p>
+                        <p class="study-meta">20 minutes · ৳300 bKash<br>2–16 Nov 2026 · AIUB Research Lab</p>
+                        <div class="card-foot">
+                            <span class="badge published">Recruiting participants</span>
+                            <a class="btn" href="study-details.html">Apply</a>
+                        </div>
+                    </article>
+
+                    <article class="study-card">
+                        <div class="card-top">
+                            <span class="badge cat">Technology</span>
+                            <small class="mode">In person</small>
+                        </div>
+                        <h3>Trust in AI Assistants</h3>
+                        <p class="muted study-desc">Help researchers learn how people evaluate and use AI-powered assistants.</p>
+                        <p class="muted small study-by">Dr. Arif Hossain · American International University-Bangladesh (AIUB)</p>
+                        <p class="study-meta">40 minutes · ৳700 bKash<br>6–20 Nov 2026 · AIUB Research Lab</p>
+                        <div class="card-foot">
+                            <span class="badge published">Recruiting participants</span>
+                            <a class="btn" href="study-details.html">Apply</a>
+                        </div>
+                    </article>
+
+                </div>
+
+                <p id="noResult" style="display:none">No studies found.</p>
+
+                <div class="pager panel-foot">
+                    <span class="muted">Showing 1–6 of 24 results</span>
+                    <div>
+                        <button>Previous</button>
+                        <button class="primary">1</button>
+                        <button>2</button>
+                        <button>Next</button>
+                    </div>
+                </div>
+
+                <section class="feedback-section">
+                    <h2>Feedback Studies</h2>
+                    <p class="muted">Share your experience and help us improve our research platform.</p>
+
+                    <form class="feedback-form" id="feedbackForm" novalidate>
+
+                        <div class="form-group">
+                            <label for="feedbackStudy">Search Study</label>
+                            <input type="search" id="feedbackStudy"
+                                placeholder="Search the study you participated in">
+                            <small class="error" id="feedbackStudyError"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="feedbackRating">Rate Your Experience (1-10)</label>
+                            <input type="range" id="feedbackRating"
+                                name="rating" min="1" max="10" value="5"
+                                oninput="ratingValue.textContent = this.value">
+
+                            <span>Rating: <span id="ratingValue">5</span></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="feedbackComment">Comments</label>
+                            <textarea id="feedbackComment" name="comment"
+                                rows="4"
+                                placeholder="Share your feedback"></textarea>
+                            <small class="error" id="feedbackCommentError"></small>
+                        </div>
+
+                        <button type="submit" class="primary">
+                            Submit Feedback
+                        </button>
+
+                    </form>
+                </section>
+
+
+                <footer>
+                    &copy; 2026 ResearchConnect &middot;
+                    American International University-Bangladesh (AIUB) &middot;
+                    <a href="#">Privacy</a> &middot;
+                    <a href="#">Terms</a> &middot;
+                    <a href="#">Support</a>
+                </footer>
+
+            </main>
+        </div>
+
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
