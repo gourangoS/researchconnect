@@ -1,0 +1,383 @@
+/* ---------- Basic page setup ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f0f4f8;
+  color: #1e293b;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* ---------- Header and navigation ---------- */
+h1 {
+  margin: 0;
+  font-size: 34px;
+}
+
+.subtitle {
+  margin: 4px 0 16px;
+  font-size: 13px;
+  color: #64748b;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+nav a {
+  padding: 8px 14px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  color: #1e293b;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover {
+  background: #e2e8f0;
+}
+
+nav a.active {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #ffffff;
+}
+
+/* ---------- Layout for the cards ---------- */
+/* two columns: forms on the left, extra content on the right */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.forms,
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.card .meta {
+  margin: 0;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.card h2 {
+  margin: 4px 0 14px;
+  font-size: 20px;
+}
+
+/* ---------- Form fields ---------- */
+.field {
+  margin-bottom: 14px;
+}
+
+label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="date"],
+select,
+textarea {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid #94a3b8;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  background: #ffffff;
+}
+
+select,
+input[type="date"] {
+  background: #e8e8ea;
+}
+
+textarea {
+  height: 70px;
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid #93c5fd;
+  border-color: #1d4ed8;
+}
+
+/* checkbox row */
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+
+.check input {
+  width: 16px;
+  height: 16px;
+}
+
+.check label {
+  margin: 0;
+  font-weight: normal;
+}
+
+/* ---------- Buttons ---------- */
+button {
+  padding: 9px 18px;
+  background: #1d4ed8;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1e40af;
+}
+
+/* ---------- Error and success messages ---------- */
+.error {
+  display: block;
+  min-height: 0;
+  margin-top: 4px;
+  font-size: 12px;
+  color: #dc2626;
+}
+
+.invalid {
+  border-color: #dc2626 !important;
+}
+
+.success {
+  display: none;
+  margin: 12px 0 0;
+  padding: 10px;
+  background: #dcfce7;
+  border: 1px solid #86efac;
+  border-radius: 6px;
+  color: #166534;
+  font-size: 14px;
+}
+
+.success.show {
+  display: block;
+}
+
+/* ---------- Extra content (built with JavaScript) ---------- */
+.note {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: #64748b;
+}
+
+small {
+  color: #64748b;
+}
+
+/* info items (roles) */
+.info-item {
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  background: #f8fafc;
+  border-left: 4px solid #1d4ed8;
+  border-radius: 4px;
+}
+
+.info-item:last-child {
+  margin-bottom: 0;
+}
+
+.info-item strong {
+  font-size: 14px;
+}
+
+.info-item p {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: #64748b;
+}
+
+/* label : value rows */
+.row {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 0;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 14px;
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.row span {
+  color: #64748b;
+}
+
+/* simple lists */
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 14px;
+}
+
+.list li:last-child {
+  border-bottom: none;
+}
+
+.empty {
+  margin: 0;
+  font-size: 14px;
+  color: #94a3b8;
+}
+
+/* small blue number next to a heading */
+.badge {
+  display: inline-block;
+  padding: 2px 9px;
+  margin-left: 6px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  border-radius: 999px;
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+/* table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th {
+  text-align: left;
+  padding: 8px;
+  font-size: 13px;
+  color: #64748b;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+td {
+  padding: 10px 8px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+/* row that just changed flashes yellow */
+.highlight {
+  animation: flash 2.5s ease-out;
+}
+
+@keyframes flash {
+  from { background: #fef08a; }
+  to   { background: transparent; }
+}
+
+/* dashboard numbers */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.stat-number {
+  margin: 0;
+  font-size: 32px;
+  font-weight: bold;
+  color: #1d4ed8;
+}
+
+.stat-label {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: #64748b;
+}
+
+/* phone and tablet: one column */
+@media (max-width: 800px) {
+  .layout,
+  .stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Added for the PHP version ---------- */
+nav .who {
+  margin-left: auto;
+  align-self: center;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.flash {
+  margin: 0 0 20px;
+}
+
+.form-error {
+  margin: 0 0 12px;
+  font-size: 14px;
+}
+
+code {
+  background: #f1f5f9;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.btn-danger {
+  padding: 5px 10px;
+  background: #dc2626;
+  font-size: 12px;
+}
+
+.btn-danger:hover {
+  background: #b91c1c;
+}
+
+.delete-form {
+  margin: 0;
+}
