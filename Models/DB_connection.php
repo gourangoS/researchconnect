@@ -23,11 +23,10 @@ function getConnection() {
 
 	// Check connection
 
-	if (!$conn) {
+	 if (!$conn) {
+        die('Database connection failed');
+    }
 
-		return false;
-
-	}
 
 	return $conn;
 
