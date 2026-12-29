@@ -1,8 +1,6 @@
-<?php 
+<?php
 
 require_once __DIR__ . "/DB_Connection.php";
-
-define("DOCUMENTS_TABLE", "studydocuments");
 
 function documentExists($documentId, $studyId) {
     $conn = getConnection();
@@ -10,15 +8,14 @@ function documentExists($documentId, $studyId) {
         return false;
     }
 
-    $sql = "SELECT id FROM " . DOCUMENTS_TABLE . " WHERE id = ? AND study_id = ?";
-    $stmt = mysqli_prepare($conn, $sql);
-    mysqli_stmt_bind_param($stmt, "ii", $documentId, $studyId);
-    mysqli_stmt_execute($stmt);
-    mysqli_stmt_store_result($stmt);
+    $documentId = (int) $documentId;
+    $studyId = (int) $studyId;
 
-    $found = mysqli_stmt_num_rows($stmt) > 0;
+    $sql = "SELECT id FROM studydocuments WHERE id=$documentId AND study_id=$studyId";
+    $result = mysqli_query($conn, $sql);
 
-    mysqli_stmt_close($stmt);
+    $found = $result && mysqli_num_rows($result) > 0;
+
     mysqli_close($conn);
     return $found;
 }
@@ -29,12 +26,13 @@ function saveDocumentReview($documentId, $studyId, $reviewerName, $status, $feed
         return false;
     }
 
-    $sql = "UPDATE " . DOCUMENTS_TABLE . " SET status = ?, feedback = ? WHERE id = ? AND study_id = ?";
-    $stmt = mysqli_prepare($conn, $sql);
-    mysqli_stmt_bind_param($stmt, "ssii", $status, $feedback, $documentId, $studyId);
-    $isSaved = mysqli_stmt_execute($stmt);
+    $documentId = (int) $documentId;
+    $studyId = (int) $studyId;
+   
 
-    mysqli_stmt_close($stmt);
+    $sql = "UPDATE studydocuments SET status='$status', feedback='$feedback' WHERE id=$documentId AND study_id=$studyId";
+    $isSaved = mysqli_query($conn, $sql);
+
     mysqli_close($conn);
     return $isSaved;
 }
@@ -45,21 +43,19 @@ function getUploadedDocuments($search = "") {
         return [];
     }
 
-    $like = "%" . $search . "%";
-    $sql = "SELECT id, study_id, document_title, status, uploaded_at FROM " . DOCUMENTS_TABLE . "
-            WHERE document_title LIKE ? OR status LIKE ?
-            ORDER BY uploaded_at DESC LIMIT 20";
-    $stmt = mysqli_prepare($conn, $sql);
-    mysqli_stmt_bind_param($stmt, "ss", $like, $like);
-    mysqli_stmt_execute($stmt);
-    $result = mysqli_stmt_get_result($stmt);
+
+    $sql = "SELECT id, study_id, document_title, status, uploaded_at FROM studydocuments
+    WHERE document_title LIKE '%$search%' OR status LIKE '%$search%'
+    ORDER BY uploaded_at DESC LIMIT 20";
+    $result = mysqli_query($conn, $sql);
 
     $documents = [];
-    while ($row = mysqli_fetch_assoc($result)) {
-        $documents[] = $row;
+    if ($result && mysqli_num_rows($result) > 0) {
+        while ($row =$result) {
+            $documents[] = $row;
+        }
     }
 
-    mysqli_stmt_close($stmt);
     mysqli_close($conn);
     return $documents;
 }
