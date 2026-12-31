@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -52,13 +53,16 @@
 
             <header class="page-top">
                 <span class="muted">Researcher workspace / Create Study</span>
-                
             </header>
 
             <main class="dash-main study-main">
 
                 <h1>Create a study</h1>
-                <p class="muted intro">Tell participants what your research is about and what taking part involves. Once submitted, Admin will review the title and description before the study becomes visible.</p>
+
+                <p class="muted intro">
+                    Tell participants what your research is about and what taking part involves.
+                    Once submitted, Admin will review the title and description before the study becomes visible.
+                </p>
 
                 <?php if (!empty($_GET['created'])): ?>
                     <div class="info-banner">
@@ -73,20 +77,26 @@
                     <span class="info-icon">i</span>
                     <div>
                         <strong>Submit for approval</strong>
-                        <p class="muted">Admin will review the title and description before the study becomes visible to participants.</p>
+                        <p class="muted">
+                            Admin will review the title and description before the study becomes visible to participants.
+                        </p>
                     </div>
                 </div>
 
-                <form action="index.php?page=create-study" method="post" class="study-layout" id="studyForm" novalidate>
+                <form action="index.php?page=create-study" method="post"
+                      class="study-layout" id="studyForm" novalidate>
 
                     <div class="form-col">
 
                         <section class="form-card">
                             <h2>Study essentials</h2>
-                            <p class="muted">Clear, specific details help participants find the right study.</p>
+                            <p class="muted">
+                                Clear, specific details help participants find the right study.
+                            </p>
 
                             <label for="title">Study title *</label>
-                            <input id="title" name="title" placeholder="Campus Belonging &amp; Student Life"
+                            <input id="title" name="title"
+                                   placeholder="Campus Belonging &amp; Student Life"
                                    value="<?= htmlspecialchars($old['title'] ?? '') ?>">
                             <small class="error" id="titleError"><?= htmlspecialchars($errors['title'] ?? '') ?></small>
 
@@ -94,13 +104,17 @@
                             <select id="category" name="category">
                                 <option value="">Select a category</option>
                                 <?php foreach ($categories as $c): ?>
-                                    <option value="<?= htmlspecialchars($c) ?>" <?= ($old['category'] ?? '') === $c ? 'selected' : '' ?>><?= htmlspecialchars($c) ?></option>
+                                    <option value="<?= htmlspecialchars($c) ?>"
+                                        <?= ($old['category'] ?? '') === $c ? 'selected' : '' ?>>
+                                        <?= htmlspecialchars($c) ?>
+                                    </option>
                                 <?php endforeach; ?>
                             </select>
                             <small class="error" id="categoryError"><?= htmlspecialchars($errors['category'] ?? '') ?></small>
 
                             <label for="summary">Study summary *</label>
-                            <textarea id="summary" name="summary" rows="4" placeholder="Help us understand how university students build a sense of belonging on campus. This study explores everyday social experiences and their connection to wellbeing."><?= htmlspecialchars($old['summary'] ?? '') ?></textarea>
+                            <textarea id="summary" name="summary" rows="4"
+                                      placeholder="Help us understand how university students build a sense of belonging on campus. This study explores everyday social experiences and their connection to wellbeing."><?= htmlspecialchars($old['summary'] ?? '') ?></textarea>
                             <small class="error" id="summaryError"><?= htmlspecialchars($errors['summary'] ?? '') ?></small>
                         </section>
 
@@ -109,7 +123,8 @@
                             <p class="muted">Tell participants who can join and what to expect.</p>
 
                             <label for="eligibility">Who can participate? *</label>
-                            <textarea id="eligibility" name="eligibility" rows="3" placeholder="Current university students aged 18 or older. Participants must be able to complete a survey in English. No previous research experience is needed."><?= htmlspecialchars($old['eligibility'] ?? '') ?></textarea>
+                            <textarea id="eligibility" name="eligibility" rows="3"
+                                      placeholder="Current university students aged 18 or older. Participants must be able to complete a survey in English. No previous research experience is needed."><?= htmlspecialchars($old['eligibility'] ?? '') ?></textarea>
                             <small class="error" id="eligibilityError"><?= htmlspecialchars($errors['eligibility'] ?? '') ?></small>
 
                             <div class="form-row">
@@ -131,14 +146,16 @@
                             <div class="form-row">
                                 <div>
                                     <label for="compensation">Compensation</label>
-                                    <input id="compensation" name="compensation" placeholder="৳300 bKash"
+                                    <input id="compensation" name="compensation"
+                                           placeholder="৳300 bKash"
                                            value="<?= htmlspecialchars($old['compensation'] ?? '') ?>">
                                     <small class="error" id="compensationError"><?= htmlspecialchars($errors['compensation'] ?? '') ?></small>
                                 </div>
 
                                 <div>
                                     <label for="location">Location *</label>
-                                    <input id="location" name="location" placeholder="AIUB Research Lab"
+                                    <input id="location" name="location"
+                                           placeholder="AIUB Research Lab"
                                            value="<?= htmlspecialchars($old['location'] ?? '') ?>">
                                     <small class="error" id="locationError"><?= htmlspecialchars($errors['location'] ?? '') ?></small>
                                 </div>
@@ -183,11 +200,12 @@
                         </section>
 
                         <label class="confirm-row">
-                            <input type="checkbox" id="ethics" name="ethics" <?= !empty($old['ethics']) ? 'checked' : '' ?>>
+                            <input type="checkbox" id="ethics" name="ethics"
+                                <?= !empty($old['ethics']) ? 'checked' : '' ?>>
                             I confirm that these details are accurate and this study meets my institution's research ethics requirements.
                         </label>
-                        <small class="error" id="ethicsError"><?= htmlspecialchars($errors['ethics'] ?? '') ?></small>
 
+                        <small class="error" id="ethicsError"><?= htmlspecialchars($errors['ethics'] ?? '') ?></small>
                         <small class="error"><?= htmlspecialchars($errors['form'] ?? '') ?></small>
 
                         <div class="submit-bar">
@@ -197,15 +215,36 @@
 
                         <section class="form-card" id="submittedSection">
                             <h2>My submitted studies</h2>
-                            <p class="muted" id="emptyMsg" <?= !empty($studies) ? 'style="display:none"' : '' ?>>No studies submitted yet.</p>
+
+                            <p class="muted" id="emptyMsg"
+                                <?= !empty($studies) ? 'style="display:none"' : '' ?>>
+                                No studies submitted yet.
+                            </p>
+
                             <div id="studyList">
                                 <?php foreach ($studies as $s): ?>
                                     <div class="study-item">
+
                                         <h3><?= htmlspecialchars($s['title']) ?></h3>
-                                        <p><?= htmlspecialchars($s['category']) ?> · <?= htmlspecialchars($s['duration']) ?> · <?= htmlspecialchars($s['location']) ?></p>
-                                        <span class="badge"><?= $s['approval'] === 'approved' ? 'Approved' : 'Pending approval' ?></span>
-                                        <button type="submit" form="deleteForm" name="deleteId" value="<?= (int)$s['id'] ?>"
-                                                class="delete-btn" onclick="return confirm('Delete this study?')">Delete</button>
+
+                                        <p>
+                                            <?= htmlspecialchars($s['category']) ?>
+                                            · <?= htmlspecialchars($s['duration']) ?>
+                                            · <?= htmlspecialchars($s['location']) ?>
+                                        </p>
+
+                                        <span class="badge">
+                                            <?= $s['approval'] === 'approved' ? 'Approved' : 'Pending approval' ?>
+                                        </span>
+
+                                        <button type="submit"
+                                                form="deleteForm"
+                                                name="deleteId"
+                                                value="<?= (int)$s['id'] ?>"
+                                                class="delete-btn">
+                                            Delete
+                                        </button>
+
                                     </div>
                                 <?php endforeach; ?>
                             </div>
@@ -228,13 +267,23 @@
                         <div class="form-card">
                             <h3>Study owner</h3>
                             <p><strong>Dr. Farhana Rahman</strong></p>
-                            <p class="muted">American International University-Bangladesh (AIUB)<br>Department of Psychology</p>
-                            <p class="muted">You can add co-researchers after publishing. Application decisions remain with you.</p>
+                            <p class="muted">
+                                American International University-Bangladesh (AIUB)<br>
+                                Department of Psychology
+                            </p>
+                            <p class="muted">
+                                You can add co-researchers after publishing.
+                                Application decisions remain with you.
+                            </p>
                         </div>
 
                         <div class="note admin-note">
                             <strong>Admin approval</strong>
-                            <p class="muted">A new study requires Admin to check the title and description are valid, not spam or fake. Your document uploads publish directly; this submission is for study visibility only.</p>
+                            <p class="muted">
+                                A new study requires Admin to check the title and description are valid,
+                                not spam or fake. Your document uploads publish directly;
+                                this submission is for study visibility only.
+                            </p>
                         </div>
 
                     </aside>
@@ -257,7 +306,21 @@
 
     </div>
 
+    <!-- Delete confirmation popup -->
+    <div id="confirmToast" class="toast confirm-toast">
+        <div class="toast-message">
+            <strong>Delete this study?</strong>
+            <p>Are you sure you want to delete this study? This action cannot be undone.</p>
+        </div>
+
+        <div class="toast-actions">
+            <button type="button" id="cancelDeleteBtn">Cancel</button>
+            <button type="button" id="confirmDeleteBtn">Delete study</button>
+        </div>
+    </div>
+
     <div id="toast" class="toast"></div>
+
     <script src="Views/script.js"></script>
 </body>
 

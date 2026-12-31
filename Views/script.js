@@ -1,9 +1,9 @@
-// gourando sarker
-function applicant_validation(){
-   const applicantId= document.getElementById("applicant_id").value;
-   const studyId= document.getElementById("study_id").value;
-   const applicantName= document.getElementById("applicant_name").value;
-   const applicationStatus= document.getElementById("application_status").value;
+
+function applicant_validation() {
+    const applicantId = document.getElementById("applicant_id").value;
+    const studyId = document.getElementById("study_id").value;
+    const applicantName = document.getElementById("applicant_name").value;
+    const applicationStatus = document.getElementById("application_status").value;
 
     if (applicantId === "" || studyId === "" || applicantName === "" || applicationStatus === "") {
         alert("Please fill in all required fields.");
@@ -20,7 +20,7 @@ function applicant_validation(){
         return false;
     }
 
-    if (!/^[a-zA-Z  ]+$/.test(applicantName)) {
+    if (!/^[a-zA-Z ]+$/.test(applicantName)) {
         alert("Applicant name must contain letters only.");
         return false;
     }
@@ -39,80 +39,81 @@ function document_review_validation() {
         alert("Please fill in all required fields.");
         return false;
     }
+
     if (!/^[0-9]+$/.test(reviewDocumentId)) {
         alert("Document ID must contain numbers only.");
         return false;
     }
+
     if (!/^[0-9]+$/.test(studyId)) {
         alert("Study ID must contain numbers only.");
         return false;
     }
-    if (!/^[a-zA-Z  ]+$/.test(reviewName)) {
+
+    if (!/^[a-zA-Z ]+$/.test(reviewName)) {
         alert("Reviewer name must contain letters only.");
         return false;
     }
-    return true;
 
+    return true;
 }
 
 function document_upload_validation() {
     const uploadStudyId = document.getElementById("upload_study_id").value;
     const uploadDocumentType = document.getElementById("document_type").value;
     const uploadFile = document.getElementById("document_file").value;
-    const doctitle=document.getElementById("document_title").value;
-    const docDescription=document.getElementById("document_description").value;
+    const doctitle = document.getElementById("document_title").value;
+    const docDescription = document.getElementById("document_description").value;
 
-    if(uploadStudyId==="" || uploadDocumentType==="" || uploadFile==="" || doctitle===""){
+    if (uploadStudyId === "" || uploadDocumentType === "" || uploadFile === "" || doctitle === "") {
         alert("Please fill in all required fields.");
         return false;
     }
+
     if (!/^[0-9]+$/.test(uploadStudyId)) {
         alert("Study ID must contain numbers only.");
         return false;
     }
-    if (!/^[a-zA-Z0-9_    -]+$/.test(doctitle)) {
+
+    if (!/^[a-zA-Z0-9_ ]+$/.test(doctitle)) {
         alert("Document title must contain letters only.");
         return false;
     }
+
     return true;
-
-
-
 }
 
-function study_approval_validation(){
-    const studyId=document.getElementById("approval_study_id").value;
-    const studyTitle=document.getElementById("approval_study_title").value;
-    const Rname=document.getElementById("researcher_name").value;
-    const approvalDicision=document.getElementById("approval_decision").value;
-    const acomment=document.getElementById("admin_comments").value;
+function study_approval_validation() {
+    const studyId = document.getElementById("approval_study_id").value;
+    const studyTitle = document.getElementById("approval_study_title").value;
+    const Rname = document.getElementById("researcher_name").value;
+    const approvalDicision = document.getElementById("approval_decision").value;
+    const acomment = document.getElementById("admin_comments").value;
 
-    if(studyId==="" || studyTitle==="" || Rname==="" || approvalDicision==="" ){
+    if (studyId === "" || studyTitle === "" || Rname === "" || approvalDicision === "") {
         alert("Please fill in all required fields.");
         return false;
     }
 
-     if (!/^[0-9]+$/.test(studyId)) {
+    if (!/^[0-9]+$/.test(studyId)) {
         alert("Study ID must contain numbers only.");
         return false;
     }
-    if (!/^[a-zA-Z0-9_    -]+$/.test(studyTitle)) {
-        alert("Document title must contain letters only.");
+
+    if (!/^[a-zA-Z0-9_ ]+$/.test(studyTitle)) {
+        alert("Study title must contain letters and numbers only.");
         return false;
     }
-    if (!/^[a-zA-Z_  -]+$/.test(Rname)) {
+
+    if (!/^[a-zA-Z ]+$/.test(Rname)) {
         alert("Researcher name must contain letters only.");
         return false;
     }
 
     return true;
-
 }
 
-
-
 function registerValidation() {
-
     const fname = document.getElementById("fname").value.trim();
     const lname = document.getElementById("lname").value.trim();
     const email = document.getElementById("email").value.trim();
@@ -124,19 +125,17 @@ function registerValidation() {
     const participant = document.getElementById("participant").checked;
     const coresearcher = document.getElementById("coresearcher").checked;
 
-    const pass=document.getElementById("forpass");
-    const cPass=document.getElementById("forcpass");
+    const pass = document.getElementById("forpass");
+    const cPass = document.getElementById("forcpass");
 
     const checkBoxLabel = document.createElement("span");
 
-   
-
-    if (researcher == false && participant == false && coresearcher == false) {
+    if (!researcher && !participant && !coresearcher) {
         alert("Please select your role.");
         return false;
     }
 
-    if (fname == "" || lname == "" || email == "" || password == "" || confirmPassword == "") {
+    if (fname === "" || lname === "" || email === "" || password === "" || confirmPassword === "") {
         alert("Please fill in all required fields.");
         return false;
     }
@@ -156,47 +155,42 @@ function registerValidation() {
         return false;
     }
 
-    
     if (password.length < 8) {
         pass.innerHTML = "Password Must Be 8 Characters";
         pass.style.color = "red";
         return false;
-    }
-    else{
-        pass.innerHTML="Valid Password"
+    } else {
+        pass.innerHTML = "Valid Password";
         pass.style.color = "green";
-       
     }
-   
 
-    if (password != confirmPassword) {
-        cPass.innerHTML="Password and Confirm Password Not match"
+    if (password !== confirmPassword) {
+        cPass.innerHTML = "Password and Confirm Password Not match";
         cPass.style.color = "red";
         return false;
-    }
-    else{
-        cPass.innerHTML="Valid Password"
+    } else {
+        cPass.innerHTML = "Valid Password";
         cPass.style.color = "green";
     }
 
-    if (terms == false) {
-
+    if (!terms) {
         checkBoxLabel.innerHTML = "Please accept the Terms and Conditions to continue.";
         checkBoxLabel.style.color = "red";
         checkBoxLabel.style.display = "block";
         document.getElementById("checkbox").prepend(checkBoxLabel);
-
         return false;
     }
-    if(terms==true){
-        checkBoxLabel.remove()
+
+    if (terms) {
+        checkBoxLabel.remove();
     }
-    
 
     alert("Registration completed successfully!");
 
     return true;
 }
+
+
 // SHARED
 
 function showToast(message) {
@@ -790,4 +784,47 @@ if (ratingSlider && ratingValue) {
     ratingSlider.addEventListener('input', function () {
         ratingValue.textContent = this.value;
     });
+}
+
+
+// DELETE STUDY CONFIRMATION
+
+const confirmToast = document.getElementById('confirmToast');
+const cancelDeleteBtn = document.getElementById('cancelDeleteBtn');
+const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+const deleteForm = document.getElementById('deleteForm');
+
+let pendingButton = null;
+
+if (confirmToast && cancelDeleteBtn && confirmDeleteBtn && deleteForm) {
+
+    document.querySelectorAll('.delete-btn').forEach(function (button) {
+
+        button.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            pendingButton = button;
+
+            confirmToast.classList.add('show');
+        });
+
+    });
+
+    cancelDeleteBtn.addEventListener('click', function () {
+        confirmToast.classList.remove('show');
+        pendingButton = null;
+    });
+
+    confirmDeleteBtn.addEventListener('click', function () {
+
+        if (pendingButton) {
+            deleteForm.requestSubmit(pendingButton);
+        }
+
+    });
+
+}
+
+if (new URLSearchParams(window.location.search).get('deleted') === '1') {
+    showToast('Study deleted successfully!');
 }

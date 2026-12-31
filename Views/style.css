@@ -2157,7 +2157,9 @@ textarea.invalid {
 }
 
 
+
 /* ---------- Toast message (all pages) ---------- */
+
 .toast {
     position: fixed;
     top: 20px;
@@ -2180,6 +2182,97 @@ textarea.invalid {
     transform: translateY(0);
 }
 
+/* ---------- Delete Confirmation Toast ---------- */
+
+.toast.confirm-toast {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    right: auto;
+
+    width: 360px;
+    max-width: calc(100% - 32px);
+    min-width: 0;
+
+    padding: 24px;
+    background: #ffffff;
+    color: #1e293b;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+
+    box-shadow: 0 15px 40px rgba(15, 23, 42, 0.18);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translate(-50%, -45%);
+    transition: opacity 0.25s ease,
+                transform 0.25s ease,
+                visibility 0.25s ease;
+
+    z-index: 2000;
+}
+
+.toast.confirm-toast.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translate(-50%, -50%);
+}
+
+.toast-message strong {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 18px;
+    color: #0f172a;
+}
+
+.toast-message p {
+    margin: 0 0 20px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #64748b;
+}
+
+.toast-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.toast-actions button {
+    min-width: 85px;
+    padding: 9px 16px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#confirmDeleteBtn {
+    background: #dc2626;
+    color: #ffffff;
+    border: 1px solid #dc2626;
+}
+
+#confirmDeleteBtn:hover {
+    background: #b91c1c;
+    border-color: #b91c1c;
+    color: #ffffff;
+}
+
+#cancelDeleteBtn {
+    background: #ffffff;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+}
+
+#cancelDeleteBtn:hover {
+    background: #f1f5f9;
+    color: #1e293b;
+}
 
 /* =========================================================
    PAGE-SPECIFIC STYLES (scoped by page class)
@@ -2762,6 +2855,93 @@ textarea.invalid {
     margin-top: 6px;
 }
 
-.withdraw-form .invalid {
-    border-color: #dc2626;
+/* ---------- Delete Confirmation Popup ---------- */
+
+#confirmToast.toast.confirm-toast {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    right: auto;
+
+    width: 360px;
+    max-width: calc(100% - 32px);
+    min-width: 0;
+
+    padding: 24px;
+    background: #ffffff;
+    color: #1e293b;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+
+    box-shadow: 0 15px 40px rgba(15, 23, 42, 0.18);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translate(-50%, -45%);
+
+    transition: opacity 0.25s ease,
+                transform 0.25s ease,
+                visibility 0.25s ease;
+
+    z-index: 2000;
+}
+
+#confirmToast.toast.confirm-toast.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translate(-50%, -50%);
+}
+
+.toast-message strong {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 18px;
+    color: #0f172a;
+}
+
+.toast-message p {
+    margin: 0 0 20px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #64748b;
+}
+
+.toast-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.toast-actions button {
+    min-width: 85px;
+    padding: 9px 16px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#confirmDeleteBtn {
+    background: #dc2626;
+    color: #ffffff;
+    border: 1px solid #dc2626;
+}
+
+#confirmDeleteBtn:hover {
+    background: #b91c1c;
+}
+
+#cancelDeleteBtn {
+    background: #ffffff;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+}
+
+#cancelDeleteBtn:hover {
+    background: #f1f5f9;
 }
