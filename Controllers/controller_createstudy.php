@@ -13,8 +13,8 @@ class CreateStudyController
 
             // Delete
             if (isset($_POST['deleteId'])) {
-                studyDelete((int)$_POST['deleteId']);
-                header('Location: index.php?page=create-study#submittedSection');
+                $ok = studyDelete((int)$_POST['deleteId']);
+                header('Location: index.php?page=create-study' . ($ok ? '&deleted=1' : '') . '#submittedSection');
                 exit;
             }
 
