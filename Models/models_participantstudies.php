@@ -1,5 +1,6 @@
 
 <?php
+
 require_once __DIR__ . '/db.php';
 
 class ParticipantStudy
@@ -23,6 +24,7 @@ class ParticipantStudy
         $studies = [];
 
         while ($row = mysqli_fetch_assoc($result)) {
+
             $studies[] = [
                 'id' => $row['id'],
                 'category' => $row['category'] ?? '',
@@ -46,11 +48,13 @@ class ParticipantStudy
         return $studies;
     }
 
+
     public static function saveFeedback(array $data): bool
     {
         $conn = getConnection();
 
-        $sql = "INSERT INTO participant_feedback (study, rating, comment)
+        $sql = "INSERT INTO participant_feedback
+                (study, rating, comment)
                 VALUES (?, ?, ?)";
 
         $stmt = mysqli_prepare($conn, $sql);
@@ -87,14 +91,20 @@ class ParticipantStudy
             mkdir($dir, 0777, true);
         }
 
-        $data['time'] = date('Y-m-d H:i:s');
+        $text = "Study: " . $study . PHP_EOL;
+        $text .= "Rating: " . $rating . PHP_EOL;
+        $text .= "Comment: " . $comment . PHP_EOL;
+        $text .= "Date: " . date('Y-m-d H:i:s') . PHP_EOL;
+        $text .= "----------------------------------------" . PHP_EOL;
 
-        file_put_contents(
+        $fileResult = file_put_contents(
             $dir . '/feedback.txt',
-            json_encode($data, JSON_UNESCAPED_UNICODE) . PHP_EOL,
+            $text,
             FILE_APPEND | LOCK_EX
         );
 
-        return true;
+        return $fileResult !== false;
     }
 }
+
+?>
