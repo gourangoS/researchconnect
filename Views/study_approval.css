@@ -1,0 +1,867 @@
+/* Study Approval Page */
+
+.approval-page {
+    background-color: #f8fafc;
+    font-family: Inter, Arial, sans-serif;
+    color: #1e293b;
+    margin: 0;
+    padding: 0;
+}
+
+/* Top header */
+
+.approval-page #approvalHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+    padding: 16px 32px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.approval-page #headerLeft {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.approval-page #headerIcon {
+    width: 40px;
+    height: 40px;
+    background-color: #e6f4f1;
+    color: #159a8a;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.approval-page #approvalHeading {
+    margin: 0;
+    font-size: 24px;
+    color: #0f172a;
+}
+
+.approval-page #approvalDescription {
+    margin: 2px 0 0 0;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.approval-page #adminBox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+}
+
+.approval-page #adminBox span {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.approval-page #adminAvatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: #cbd5e1;
+}
+
+/* Two column layout */
+
+.approval-page #approvalMain {
+    display: grid;
+    grid-template-columns: 400px 1fr;
+    gap: 24px;
+    padding: 32px;
+    align-items: start;
+}
+
+/* Form card */
+
+.approval-page #approvalForm {
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+}
+
+.approval-page #formHeader {
+    padding: 20px 22px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.approval-page #formHeader h2 {
+    margin: 0 0 4px 0;
+    font-size: 19px;
+    color: #0f172a;
+}
+
+.approval-page #formHeader p {
+    margin: 0;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.approval-page #formBody {
+    padding: 20px 22px 24px 22px;
+}
+
+.approval-page .field {
+    margin-bottom: 14px;
+}
+
+.approval-page .field br {
+    display: none;
+}
+
+.approval-page label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.approval-page .star {
+    color: #dc2626;
+}
+
+.approval-page #approval_study_id,
+.approval-page #approval_study_title,
+.approval-page #researcher_name,
+.approval-page #approval_decision,
+.approval-page #admin_comments {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    background-color: white;
+    box-sizing: border-box;
+}
+
+.approval-page #approval_study_id {
+    background-color: #f1f5f9;
+}
+
+.approval-page #admin_comments {
+    resize: vertical;
+}
+
+.approval-page #approvalButton {
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    background-color: #159a8a;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.approval-page #approvalButton:hover {
+    background-color: #0f7a6d;
+}
+
+/* Pending box */
+
+.approval-page #pendingBox {
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+}
+
+.approval-page #pendingHeader {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 22px 22px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.approval-page #pendingTitle {
+    margin: 0;
+    font-size: 20px;
+    color: #0f172a;
+}
+
+.approval-page #pendingCount {
+    font-size: 12px;
+    padding: 3px 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background-color: #f8fafc;
+}
+
+.approval-page #pendingBody {
+    padding: 20px 22px;
+}
+
+/* Toolbar */
+
+.approval-page #pendingToolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.approval-page #searchForm {
+    display: flex;
+    gap: 10px;
+}
+
+.approval-page #searchBox {
+    width: 245px;
+    padding: 9px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.approval-page #filterButton,
+.approval-page .sortButton {
+    padding: 9px 16px;
+    background-color: white;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.approval-page #sortButtons {
+    display: flex;
+    gap: 8px;
+}
+
+.approval-page .sortButton {
+    padding: 9px 12px;
+}
+
+/* Table */
+
+.approval-page #tableWrap {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.approval-page #pendingTable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.approval-page #pendingTable th {
+    background-color: #f8fafc;
+    text-align: left;
+    font-weight: 500;
+    padding: 14px 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.approval-page #pendingTable td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.approval-page #pendingTable tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.approval-page .statusPending {
+    background-color: #fef3c7;
+    color: #92400e;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+}
+
+.approval-page .viewButton {
+    color: #159a8a;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.approval-page #approvalInstruction {
+    margin: 14px 0 0 0;
+    font-size: 12px;
+    color: #64748b;
+    text-align: left;
+}
+
+/* Small screens */
+
+@media (max-width: 900px) {
+    .approval-page #approvalMain {
+        grid-template-columns: 1fr;
+    }
+
+    .approval-page #pendingToolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+}
+/* Document Review Page */
+
+.review-page {
+    background-color: #f8fafc;
+    font-family: Inter, Arial, sans-serif;
+    color: #1e293b;
+    margin: 0;
+    padding: 0;
+}
+
+/* Top header */
+
+.review-page #reviewHeader {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background-color: white;
+    padding: 16px 32px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.review-page #headerIcon {
+    width: 40px;
+    height: 40px;
+    background-color: #e6f4f1;
+    color: #159a8a;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.review-page #reviewHeading {
+    margin: 0;
+    font-size: 24px;
+    color: #0f172a;
+}
+
+.review-page #reviewDescription {
+    margin: 2px 0 0 0;
+    font-size: 14px;
+    color: #64748b;
+}
+
+/* Two column layout */
+
+.review-page #reviewMain {
+    display: grid;
+    grid-template-columns: 400px 1fr;
+    gap: 24px;
+    padding: 32px;
+    align-items: start;
+}
+
+/* Form card */
+
+.review-page #reviewForm {
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+}
+
+.review-page #formHeader {
+    padding: 20px 22px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.review-page #formHeader h2 {
+    margin: 0 0 4px 0;
+    font-size: 19px;
+    color: #0f172a;
+}
+
+.review-page #formHeader p {
+    margin: 0;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.review-page #formBody {
+    padding: 20px 22px 24px 22px;
+}
+
+.review-page .field {
+    margin-bottom: 14px;
+}
+
+.review-page .field br {
+    display: none;
+}
+
+.review-page label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.review-page .star {
+    color: #dc2626;
+}
+
+.review-page #review_document_id,
+.review-page #review_study_id,
+.review-page #reviewer_name,
+.review-page #review_status,
+.review-page #review_feedback {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    background-color: white;
+    box-sizing: border-box;
+}
+
+.review-page #review_document_id {
+    background-color: #f1f5f9;
+}
+
+.review-page #review_feedback {
+    resize: vertical;
+}
+
+.review-page #reviewButton {
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    background-color: #159a8a;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.review-page #reviewButton:hover {
+    background-color: #0f7a6d;
+}
+
+/* Documents box */
+
+.review-page #documentBox {
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+}
+
+.review-page #documentHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 22px 0 22px;
+}
+
+.review-page #documentTitle {
+    margin: 0;
+    font-size: 20px;
+    color: #0f172a;
+}
+
+.review-page #searchForm {
+    display: flex;
+    gap: 10px;
+}
+
+.review-page #searchBox {
+    width: 180px;
+    padding: 9px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.review-page #filterButton {
+    padding: 9px 16px;
+    background-color: white;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.review-page #documentBody {
+    padding: 20px 22px;
+}
+
+/* Table */
+
+.review-page #tableWrap {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.review-page #documentTable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.review-page #documentTable th {
+    background-color: #f8fafc;
+    text-align: left;
+    font-weight: 500;
+    padding: 14px 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.review-page #documentTable td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.review-page #documentTable tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Status badges */
+
+.review-page .statusApproved,
+.review-page .statusPending,
+.review-page .statusReview {
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+}
+
+.review-page .statusApproved {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+
+.review-page .statusPending {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.review-page .statusReview {
+    background-color: #dbeafe;
+    color: #1e40af;
+}
+
+.review-page .viewButton {
+    color: #159a8a;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.review-page #reviewInstruction {
+    margin: 14px 0 0 0;
+    font-size: 12px;
+    color: #64748b;
+    text-align: left;
+}
+
+/* Small screens */
+
+@media (max-width: 900px) {
+    .review-page #reviewMain {
+        grid-template-columns: 1fr;
+    }
+
+    .review-page #documentHeader {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+}
+/* Applicant Decision Page */
+
+.applicant-page {
+    background-color: #f8fafc;
+    font-family: Inter, Arial, sans-serif;
+    color: #1e293b;
+    margin: 0;
+    padding: 0;
+}
+
+/* Top header */
+
+.applicant-page #applicantHeader {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background-color: white;
+    padding: 16px 32px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.applicant-page #headerIcon {
+    width: 40px;
+    height: 40px;
+    background-color: #e6f4f1;
+    color: #159a8a;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.applicant-page #applicantHeading {
+    margin: 0;
+    font-size: 24px;
+    color: #0f172a;
+}
+
+.applicant-page #applicantDescription {
+    margin: 2px 0 0 0;
+    font-size: 14px;
+    color: #64748b;
+}
+
+/* Two column layout */
+
+.applicant-page #applicantMain {
+    display: grid;
+    grid-template-columns: 400px 1fr;
+    gap: 24px;
+    padding: 32px;
+    align-items: start;
+}
+
+/* Form card */
+
+.applicant-page #applicantForm {
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+}
+
+.applicant-page #formHeader {
+    padding: 20px 22px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.applicant-page #formHeader h2 {
+    margin: 0 0 4px 0;
+    font-size: 19px;
+    color: #0f172a;
+}
+
+.applicant-page #formHeader p {
+    margin: 0;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.applicant-page #formBody {
+    padding: 20px 22px 24px 22px;
+}
+
+.applicant-page .field {
+    margin-bottom: 14px;
+}
+
+.applicant-page .field br {
+    display: none;
+}
+
+.applicant-page label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.applicant-page .star {
+    color: #dc2626;
+}
+
+.applicant-page #applicant_id,
+.applicant-page #study_id,
+.applicant-page #applicant_name,
+.applicant-page #application_status,
+.applicant-page #researcher_remarks {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    background-color: white;
+    box-sizing: border-box;
+}
+
+.applicant-page #applicant_id {
+    background-color: #f1f5f9;
+}
+
+.applicant-page #researcher_remarks {
+    resize: vertical;
+}
+
+.applicant-page #applicantButton {
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    background-color: #159a8a;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.applicant-page #applicantButton:hover {
+    background-color: #0f7a6d;
+}
+
+/* Applications box */
+
+.applicant-page #applicationBox {
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+}
+
+.applicant-page #applicationHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 22px 0 22px;
+}
+
+.applicant-page #applicationTitle {
+    margin: 0;
+    font-size: 20px;
+    color: #0f172a;
+}
+
+.applicant-page #searchForm {
+    display: flex;
+    gap: 10px;
+}
+
+.applicant-page #searchBox {
+    width: 180px;
+    padding: 9px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.applicant-page #filterButton {
+    padding: 9px 16px;
+    background-color: white;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.applicant-page #applicationBody {
+    padding: 20px 22px;
+}
+
+/* Table */
+
+.applicant-page #tableWrap {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.applicant-page #applicationTable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.applicant-page #applicationTable th {
+    background-color: #f8fafc;
+    text-align: left;
+    font-weight: 500;
+    padding: 14px 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.applicant-page #applicationTable td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.applicant-page #applicationTable tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Status badges */
+
+.applicant-page .statusAccepted,
+.applicant-page .statusPending,
+.applicant-page .statusRejected {
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+}
+
+.applicant-page .statusAccepted {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+
+.applicant-page .statusPending {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.applicant-page .statusRejected {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.applicant-page .viewButton {
+    color: #159a8a;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.applicant-page #applicantInstruction {
+    margin: 14px 0 0 0;
+    font-size: 12px;
+    color: #64748b;
+    text-align: left;
+}
+
+/* Small screens */
+
+@media (max-width: 900px) {
+    .applicant-page #applicantMain {
+        grid-template-columns: 1fr;
+    }
+
+    .applicant-page #applicationHeader {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+}
