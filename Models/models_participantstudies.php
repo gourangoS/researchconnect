@@ -1,25 +1,34 @@
-
 <?php
 
 require_once __DIR__ . '/db.php';
 
 class ParticipantStudy
 {
-    public static function all(): array
+    public static function all(int $participantId): array
     {
         $conn = getConnection();
 
-        $sql = "SELECT id, category, mode, title, description, researcher,
-                       duration, reward, dates, location, status
-                FROM approvedStudies
-                ORDER BY id DESC";
+        $sql = "SELECT s.id, s.category, s.mode, s.title, s.description, s.researcher,
+                       s.duration, s.reward, s.dates, s.location, s.status
+                FROM approvedStudies s
+                WHERE NOT EXISTS (
+                    SELECT 1 FROM apply_studies a
+                    WHERE a.participant_id = ?
+                    AND a.title = s.title
+                    AND a.is_withdrawn = 0
+                )
+                ORDER BY s.id DESC";
 
-        $result = mysqli_query($conn, $sql);
+        $stmt = mysqli_prepare($conn, $sql);
 
-        if (!$result) {
+        if (!$stmt) {
             mysqli_close($conn);
             return [];
         }
+
+        mysqli_stmt_bind_param($stmt, "i", $participantId);
+        mysqli_stmt_execute($stmt);
+        $result = mysqli_stmt_get_result($stmt);
 
         $studies = [];
 
@@ -42,10 +51,47 @@ class ParticipantStudy
             ];
         }
 
-        mysqli_free_result($result);
+        mysqli_stmt_close($stmt);
         mysqli_close($conn);
 
         return $studies;
+    }
+
+
+    public static function apply(int $studyId, int $participantId): bool
+    {
+        $conn = getConnection();
+
+        $sql = "INSERT INTO apply_studies
+                    (participant_id, title, researcher, location, study_mode,
+                     applied_date, study_dates, status, note)
+                SELECT ?, s.title, COALESCE(s.researcher, ''), COALESCE(s.location, ''),
+                       COALESCE(s.mode, 'In person'), CURDATE(), COALESCE(s.dates, ''),
+                       'Pending', 'Awaiting researcher decision'
+                FROM approvedStudies s
+                WHERE s.id = ?
+                AND NOT EXISTS (
+                    SELECT 1 FROM apply_studies a
+                    WHERE a.participant_id = ?
+                    AND a.title = s.title
+                    AND a.is_withdrawn = 0
+                )";
+
+        $stmt = mysqli_prepare($conn, $sql);
+
+        if (!$stmt) {
+            mysqli_close($conn);
+            return false;
+        }
+
+        mysqli_stmt_bind_param($stmt, "iii", $participantId, $studyId, $participantId);
+        mysqli_stmt_execute($stmt);
+        $saved = mysqli_stmt_affected_rows($stmt) === 1;
+
+        mysqli_stmt_close($stmt);
+        mysqli_close($conn);
+
+        return $saved;
     }
 
 
@@ -68,13 +114,7 @@ class ParticipantStudy
         $rating = (int)$data['rating'];
         $comment = $data['comment'];
 
-        mysqli_stmt_bind_param(
-            $stmt,
-            "sis",
-            $study,
-            $rating,
-            $comment
-        );
+        mysqli_stmt_bind_param($stmt, "sis", $study, $rating, $comment);
 
         $saved = mysqli_stmt_execute($stmt);
 
