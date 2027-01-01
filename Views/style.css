@@ -2945,3 +2945,22 @@ textarea.invalid {
 #cancelDeleteBtn:hover {
     background: #f1f5f9;
 }
+.apply-toast {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 1000;
+    padding: 14px 20px;
+    border-radius: 8px;
+    background: #0f172a;
+    color: #fff;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.2);
+    animation: toastHide 0.4s ease 3s forwards;
+}
+
+@keyframes toastHide {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}

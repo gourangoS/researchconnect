@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -25,15 +24,9 @@
 
             <nav class="side-menu">
                 <ul>
-                    <li>
-                        <a href="index.php?page=participant-studies" class="active">Available Studies</a>
-                    </li>
-                    <li>
-                        <a href="index.php?page=my-applications">My Applications</a>
-                    </li>
-                    <li>
-                        <a href="index.php?page=participant-account-settings">Account Settings</a>
-                    </li>
+                    <li><a href="index.php?page=participant-studies" class="active">Available Studies</a></li>
+                    <li><a href="index.php?page=my-applications">My Applications</a></li>
+                    <li><a href="index.php?page=participant-account-settings">Account Settings</a></li>
                 </ul>
             </nav>
 
@@ -45,14 +38,14 @@
                 </p>
 
                 <div class="user-box">
-                    <span class="avatar">SH</span>
+                    <span class="avatar"><?= htmlspecialchars($initials) ?></span>
                     <div>
-                        <strong>Md Sabbir Hossain</strong>
+                        <strong><?= htmlspecialchars($account['name']) ?></strong>
                         <span class="muted">Participant</span>
                     </div>
                 </div>
 
-                <a href="index.php?page=login">Log out</a>
+                <a href="index.php?page=home">Log out</a>
 
             </div>
 
@@ -62,7 +55,7 @@
 
             <header class="page-top">
                 <span class="muted">Participant workspace / Available Studies</span>
-                <span class="muted">18 December 2026</span>
+                <span class="muted"><?= date('d F Y') ?></span>
             </header>
 
             <main class="dash-main part-main">
@@ -76,7 +69,7 @@
                 <div class="info-banner">
                     <span class="info-icon">i</span>
                     <div>
-                        <strong>Welcome, Sabbir. Your perspective matters.</strong>
+                        <strong>Welcome, <?= htmlspecialchars($firstName) ?>. Your perspective matters.</strong>
                         <p class="muted">
                             Review the details and eligibility before applying.
                             Taking part is always your choice.
@@ -88,11 +81,8 @@
 
                     <div class="search-box">
                         <span class="search-icon"></span>
-                        <input
-                            type="search"
-                            id="filterSearch"
-                            placeholder="Search studies by title, topic or researcher"
-                        >
+                        <input type="search" id="filterSearch"
+                               placeholder="Search studies by title, topic or researcher">
                     </div>
 
                     <select name="category" id="filterCategory">
@@ -140,22 +130,13 @@
                         <article class="study-card">
 
                             <div class="card-top">
-                                <span class="badge cat">
-                                    <?= htmlspecialchars($s['category']) ?>
-                                </span>
-
-                                <small class="mode">
-                                    <?= htmlspecialchars($s['mode']) ?>
-                                </small>
+                                <span class="badge cat"><?= htmlspecialchars($s['category']) ?></span>
+                                <small class="mode"><?= htmlspecialchars($s['mode']) ?></small>
                             </div>
 
-                            <h3>
-                                <?= htmlspecialchars($s['title']) ?>
-                            </h3>
+                            <h3><?= htmlspecialchars($s['title']) ?></h3>
 
-                            <p class="muted study-desc">
-                                <?= htmlspecialchars($s['description']) ?>
-                            </p>
+                            <p class="muted study-desc"><?= htmlspecialchars($s['description']) ?></p>
 
                             <p class="muted small study-by">
                                 <?= htmlspecialchars($s['researcher']) ?>
@@ -176,9 +157,12 @@
                                     <?= htmlspecialchars($s['status_label']) ?>
                                 </span>
 
-                                <a class="btn" href="index.php?page=study-details">
-                                    <?= htmlspecialchars($s['action']) ?>
-                                </a>
+                                <form action="index.php?page=participant-studies" method="post">
+                                    <input type="hidden" name="apply_id" value="<?= (int)$s['id'] ?>">
+                                    <button type="submit" class="btn">
+                                        <?= htmlspecialchars($s['action']) ?>
+                                    </button>
+                                </form>
 
                             </div>
 
@@ -194,9 +178,7 @@
 
                 <div class="pager panel-foot">
 
-                    <span class="muted">
-                        Showing <?= count($studies) ?> studies
-                    </span>
+                    <span class="muted">Showing <?= count($studies) ?> studies</span>
 
                     <div>
                         <button type="button">Previous</button>
@@ -223,69 +205,33 @@
                         </div>
                     <?php endif; ?>
 
-                    <form
-                        class="feedback-form"
-                        id="feedbackForm"
-                        action="index.php?page=participant-studies#feedback"
-                        method="post"
-                        novalidate
-                    >
+                    <form class="feedback-form" id="feedbackForm"
+                          action="index.php?page=participant-studies#feedback"
+                          method="post" novalidate>
 
                         <div class="form-group">
-
                             <label for="feedbackStudy">Search Study</label>
-
-                            <input
-                                type="search"
-                                id="feedbackStudy"
-                                name="study"
-                                placeholder="Search the study you participated in"
-                            >
-
+                            <input type="search" id="feedbackStudy" name="study"
+                                   placeholder="Search the study you participated in">
                             <small class="error" id="feedbackStudyError"></small>
-
                         </div>
 
                         <div class="form-group">
-
-                            <label for="feedbackRating">
-                                Rate Your Experience (1-10)
-                            </label>
-
-                            <input
-                                type="range"
-                                id="feedbackRating"
-                                name="rating"
-                                min="1"
-                                max="10"
-                                value="5"
-                                oninput="document.getElementById('ratingValue').textContent = this.value"
-                            >
-
-                            <span>
-                                Rating: <span id="ratingValue">5</span>
-                            </span>
-
+                            <label for="feedbackRating">Rate Your Experience (1-10)</label>
+                            <input type="range" id="feedbackRating" name="rating"
+                                   min="1" max="10" value="5"
+                                   oninput="document.getElementById('ratingValue').textContent = this.value">
+                            <span>Rating: <span id="ratingValue">5</span></span>
                         </div>
 
                         <div class="form-group">
-
                             <label for="feedbackComment">Comments</label>
-
-                            <textarea
-                                id="feedbackComment"
-                                name="comment"
-                                rows="4"
-                                placeholder="Share your feedback"
-                            ></textarea>
-
+                            <textarea id="feedbackComment" name="comment" rows="4"
+                                      placeholder="Share your feedback"></textarea>
                             <small class="error" id="feedbackCommentError"></small>
-
                         </div>
 
-                        <button type="submit" class="primary">
-                            Submit Feedback
-                        </button>
+                        <button type="submit" class="primary">Submit Feedback</button>
 
                     </form>
 
@@ -307,6 +253,14 @@
     </div>
 
     <div id="toast" class="toast"></div>
+
+    <?php if (isset($_GET['applied'])): ?>
+        <div class="apply-toast">
+            <?= $_GET['applied'] === '1'
+                ? 'Application submitted! Status: Pending'
+                : 'Could not apply. Please try again.' ?>
+        </div>
+    <?php endif; ?>
 
     <script src="Views/script.js"></script>
 
