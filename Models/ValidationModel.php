@@ -1,27 +1,57 @@
 <?php
-// Adnan - small checks used by my controllers (names start with "chk" so they never clash)
+// Small helpers used by the dashboard, co-researchers and login pages
 
-// Date must be a real date (YYYY-MM-DD) and today or later
-function chkFutureDate($date) {
-	$parsed = DateTime::createFromFormat('Y-m-d', $date);
-
-	if (!$parsed || $parsed->format('Y-m-d') !== $date) {
-		return false;
-	}
-	return $date >= date('Y-m-d');
+function h($value) {
+	return htmlspecialchars((string)($value ?? ''), ENT_QUOTES, 'UTF-8');
 }
 
-// Phone: 7 to 15 characters, digits + - and spaces only
-function chkPhone($phone) {
-	return preg_match('/^[0-9+\-\s]{7,15}$/', $phone) === 1;
+function invalidClass($errors, $field) {
+	return isset($errors[$field]) ? 'invalid' : '';
 }
 
-// Is this study id one of the studies in the list?
-function chkStudyInList($studyId, $studies) {
+function fieldError($errors, $field) {
+	return isset($errors[$field]) ? '<small class="error">' . h($errors[$field]) . '</small>' : '';
+}
+
+function chkStudyInList($id, $studies) {
 	foreach ($studies as $study) {
-		if ((int)$study['id'] === (int)$studyId) {
+		if ((string)$study['id'] === (string)$id) {
 			return true;
 		}
 	}
 	return false;
+}
+
+function chkFutureDate($date) {
+	$d = DateTime::createFromFormat('Y-m-d', $date);
+	return $d && $d->format('Y-m-d') === $date && $date >= date('Y-m-d');
+}
+
+function optionTag($value, $text, $selected) {
+	$mark = (string)$value === (string)$selected ? ' selected' : '';
+	return '<option value="' . h($value) . '"' . $mark . '>' . h($text) . '</option>';
+}
+
+function keyOptions($items, $selected) {
+	$html = '<option value="">Select</option>';
+	foreach ($items as $key => $text) {
+		$html .= optionTag($key, $text, $selected);
+	}
+	return $html;
+}
+
+function listOptions($items, $selected) {
+	$html = '<option value="">Select</option>';
+	foreach ($items as $text) {
+		$html .= optionTag($text, $text, $selected);
+	}
+	return $html;
+}
+
+function rowOptions($rows, $valueKey, $textKey, $selected) {
+	$html = '<option value="">Select</option>';
+	foreach ($rows as $row) {
+		$html .= optionTag($row[$valueKey], $row[$textKey], $selected);
+	}
+	return $html;
 }

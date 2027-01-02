@@ -1,6 +1,6 @@
 <?php
 
-require_once __DIR__ . "/DB_Connection.php";
+require_once __DIR__ . "/db.php";
 
 function moveUploadedDocument($tmpName, $fileExtension) {
     $uploadFolder = __DIR__ . "/../Uploads/";
@@ -24,9 +24,9 @@ function saveDocument($studyId, $uploadedById, $title, $type, $description, $fil
     }
 
     $studyId = (int) $studyId;
-    $uploadedById = (int) $uploadedById;
+    $uploadedById = $uploadedById ? (int) $uploadedById : 'NULL';
 
-    $sql = "INSERT INTO studydocuments (study_id, uploaded_by_id, document_title, document_description, doc_type, file_path, status, uploaded_at)
+    $sql = "INSERT INTO studydocuments (study_id, researcher_id, document_title, document_description, doc_type, file_path, status, uploaded_at)
     VALUES ($studyId, $uploadedById, '$title', '$description', '$type', '$filePath', 'Pending', NOW())";
     $isSaved = mysqli_query($conn, $sql);
 

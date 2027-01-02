@@ -1,6 +1,6 @@
 <?php
 
-require_once __DIR__ . "/DB_connection.php";
+require_once __DIR__ . "/db.php";
 
 function emailExists($email) {
     $conn = getConnection();

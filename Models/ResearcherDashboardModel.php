@@ -25,7 +25,7 @@ function dashCountStudies($approval = '') {
 // How many applications (table made by a teammate, we only read it)
 function dashCountApplications() {
 	$conn = getConnection();
-	$result = mysqli_query($conn, "SELECT COUNT(*) AS total FROM applications");
+	$result = mysqli_query($conn, "SELECT COUNT(*) AS total FROM apply_studies WHERE is_withdrawn = 0");
 	$row = mysqli_fetch_assoc($result);
 	mysqli_close($conn);
 	return (int)$row['total'];
@@ -35,9 +35,9 @@ function dashCountApplications() {
 function dashSaveMessage($studyId, $subject, $message, $sendDate, $sentBy) {
 	$conn = getConnection();
 
-	$sql = "INSERT INTO study_messages (study_id, subject, message, send_date, sent_by) VALUES (?, ?, ?, ?, ?)";
+	$sql = "INSERT INTO study_messages (study_id, subject, message, send_date, researcher_id) VALUES (?, ?, ?, ?, ?)";
 	$stmt = mysqli_prepare($conn, $sql);
-	mysqli_stmt_bind_param($stmt, "issss", $studyId, $subject, $message, $sendDate, $sentBy);
+	mysqli_stmt_bind_param($stmt, "isssi", $studyId, $subject, $message, $sendDate, $sentBy);
 	$saved = mysqli_stmt_execute($stmt);
 
 	mysqli_stmt_close($stmt);

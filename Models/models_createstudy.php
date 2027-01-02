@@ -147,11 +147,11 @@ function studySave($d)
         "INSERT INTO studies
         (category, `mode`, title, description, researcher, duration,
         reward, dates, location, status, eligibility, participants,
-        start_date, end_date, contact_email, approval, submitted)
+        start_date, end_date, contact_email, approval, submitted, researcher_id)
 
         VALUES
         (?, 'In person', ?, ?, ?, ?, ?, ?, ?,
-        'Recruiting participants', ?, ?, ?, ?, ?, 'pending', 1)"
+        'Recruiting participants', ?, ?, ?, ?, ?, 'pending', 1, ?)"
     );
 
     if (!$stmt) {
@@ -162,7 +162,7 @@ function studySave($d)
 
     mysqli_stmt_bind_param(
         $stmt,
-        "sssssssssisss",
+        "sssssssssisssi",
         $d['category'],
         $d['title'],
         $d['summary'],
@@ -175,7 +175,8 @@ function studySave($d)
         $participants,
         $d['start'],
         $d['end'],
-        $d['contact']
+        $d['contact'],
+        $d['researcher_id']
     );
 
     if (!mysqli_stmt_execute($stmt)) {

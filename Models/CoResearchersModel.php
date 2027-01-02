@@ -67,7 +67,7 @@ function coAdd($studyId, $name, $email, $note, $addedBy) {
 
 	$sql = "INSERT INTO study_coresearchers (study_id, name, email, note, added_by) VALUES (?, ?, ?, ?, ?)";
 	$stmt = mysqli_prepare($conn, $sql);
-	mysqli_stmt_bind_param($stmt, "issss", $studyId, $name, $email, $note, $addedBy);
+	mysqli_stmt_bind_param($stmt, "isssi", $studyId, $name, $email, $note, $addedBy);
 	$saved = mysqli_stmt_execute($stmt);
 
 	mysqli_stmt_close($stmt);
