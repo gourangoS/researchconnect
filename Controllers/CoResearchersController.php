@@ -3,13 +3,14 @@
 //   Form 3: add a co-researcher       (Create)
 //   Form 4: change access             (Update)
 //   Delete button in the table        (Delete)
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+	session_start();
+}
 require_once __DIR__ . '/../Models/LoginModel.php';
 require_once __DIR__ . '/../Models/StudyDetailsModel.php';
 require_once __DIR__ . '/../Models/CoResearchersModel.php';
 require_once __DIR__ . '/../Models/ValidationModel.php';
 
-loginRequire();
 
 $studies = sdGetStudyList();
 $accessLevels = ['View only', 'Edit', 'Full access'];
@@ -52,8 +53,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 		}
 
 		if (count($addErrors) === 0) {
-			coAdd((int)$add['study_id'], $add['name'], $add['email'], $add['note'], $_SESSION['email']);
-			header("Location: CoResearchersController.php?ok=added");
+			coAdd((int)$add['study_id'], $add['name'], $add['email'], $add['note'], currentResearcherId());
+			header("Location: index.php?page=co-researchers&ok=added");
 			exit();
 		}
 	}
@@ -89,7 +90,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 		if (count($updErrors) === 0) {
 			coChangeAccess((int)$person['id'], (int)$upd['study_id'], $upd['access'], $upd['reason']);
-			header("Location: CoResearchersController.php?ok=changed");
+			header("Location: index.php?page=co-researchers&ok=changed");
 			exit();
 		}
 	}
@@ -101,7 +102,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 		if ($id > 0 && coFind($id)) {
 			coDelete($id);
 		}
-		header("Location: CoResearchersController.php?ok=deleted");
+		header("Location: index.php?page=co-researchers&ok=deleted");
 		exit();
 	}
 }

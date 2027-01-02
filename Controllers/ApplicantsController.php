@@ -1,8 +1,26 @@
 <?php 
 
-require "../Models/ApplicantsModel.php";
+require_once __DIR__ . "/../Models/ApplicantsModel.php";
+require_once __DIR__ . "/../Models/LoginModel.php";
 
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+// Opening the page or searching the table: load the list and show the form
+if ($_SERVER['REQUEST_METHOD'] !== "POST" or isset($_POST['search'])) {
+    if (isset($_POST['search'])) {
+        $_SESSION['applicationSearch'] = htmlspecialchars(trim($_POST['search']));
+    }
+    $_SESSION['applications'] = getRecentApplications($_SESSION['applicationSearch'] ?? "");
+    require __DIR__ . '/../Views/applicants.php';
+    foreach (['applicantIdErrMsg','applicantStudyIdErrMsg','applicantNameErrMsg','applicantStatusErrMsg','applicantRemarksErrMsg',
+        'applicantGlobalErrMsg','applicantSuccessMsg','oldApplicantId','oldApplicantStudyId','oldApplicantName','oldApplicantStatus','oldApplicantRemarks'] as $key) {
+        unset($_SESSION[$key]);
+    }
+    return;
+}
+
 $_SESSION['applicantIdErrMsg'] = "";
 $_SESSION['applicantStudyIdErrMsg'] = "";
 $_SESSION['applicantNameErrMsg'] = "";
@@ -70,20 +88,20 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
     }
 
     if ($hasError) {
-        header("Location: ApplicantsIndexController.php");
+        header("Location: index.php?page=applicants");
         exit();
     }
 
     if (!applicationExists($applicantId, $studyId)) {
         $_SESSION['applicantIdErrMsg'] = "No application found for this Applicant ID and Study ID";
-        header("Location: ApplicantsIndexController.php");
+        header("Location: index.php?page=applicants");
         exit();
     }
 
-    $isSaved = saveApplicantDecision($applicantId, $studyId, $applicationStatus, $remarks);
+    $isSaved = saveApplicantDecision($applicantId, $studyId, $applicationStatus, $remarks, currentResearcherId());
     if (!$isSaved) {
         $_SESSION['applicantGlobalErrMsg'] = "Could not save the decision, please try again";
-        header("Location: ApplicantsIndexController.php");
+        header("Location: index.php?page=applicants");
         exit();
     }
 
@@ -94,12 +112,12 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
     unset($_SESSION['oldApplicantRemarks']);
 
     $_SESSION['applicantSuccessMsg'] = "Applicant decision submitted successfully";
-    header("Location: ApplicantsIndexController.php");
+    header("Location: index.php?page=applicants");
     exit();
 }
 else {
     $_SESSION['applicantGlobalErrMsg'] = "Something went wrong";
-    header("Location: ApplicantsIndexController.php");
+    header("Location: index.php?page=applicants");
     exit();
 }
 ?>

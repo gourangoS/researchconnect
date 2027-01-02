@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../Models/models_createstudy.php';
+require_once __DIR__ . '/../Models/LoginModel.php';
 
 class CreateStudyController
 {
@@ -33,6 +34,7 @@ class CreateStudyController
                 'lead'         => trim($_POST['lead'] ?? ''),
                 'contact'      => trim($_POST['contact'] ?? ''),
                 'ethics'       => isset($_POST['ethics']),
+                'researcher_id' => currentResearcherId(),
             ];
 
             $errors = $this->validate($data);
@@ -62,8 +64,8 @@ class CreateStudyController
           $categories = self::CATEGORIES;
         $studies    = studyGetSubmitted();
 
-        // Login nai tai ekhon researcher id 1 dhora hocche
-        $researcher = researcherGetById(1) ?: [
+        // Login kora researcher er id (login na thakle 1)
+        $researcher = researcherGetById((int)currentResearcherId()) ?: [
             'name' => '', 'email' => '', 'university' => '', 'department' => ''
         ];
 

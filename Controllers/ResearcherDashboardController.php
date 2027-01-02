@@ -1,13 +1,14 @@
 <?php
 // Adnan - Researcher dashboard (number cards + Form 5: message participants)
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+	session_start();
+}
 require_once __DIR__ . '/../Models/LoginModel.php';
 require_once __DIR__ . '/../Models/ValidationModel.php';
 require_once __DIR__ . '/../Models/StudyDetailsModel.php';
 require_once __DIR__ . '/../Models/CoResearchersModel.php';
 require_once __DIR__ . '/../Models/ResearcherDashboardModel.php';
 
-loginRequire();
 
 $studies = sdGetStudyList();
 $errors = [];
@@ -39,8 +40,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 	}
 
 	if (count($errors) === 0) {
-		dashSaveMessage((int)$old['study_id'], $old['subject'], $old['message'], $old['send_date'], $_SESSION['email']);
-		header("Location: ResearcherDashboardController.php?ok=1");
+		dashSaveMessage((int)$old['study_id'], $old['subject'], $old['message'], $old['send_date'], currentResearcherId());
+		header("Location: index.php?page=researcher-dashboard&ok=1");
 		exit();
 	}
 }

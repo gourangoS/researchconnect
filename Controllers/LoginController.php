@@ -1,7 +1,16 @@
 <?php
 // Adnan - Login page (Form 1)
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+	session_start();
+}
+
+// Opened directly (LogoutController comes here): go through index.php
+if (basename($_SERVER['SCRIPT_NAME']) === 'LoginController.php') {
+	header("Location: ../index.php?page=login&msg=" . urlencode($_GET['msg'] ?? ''));
+	exit();
+}
 require_once __DIR__ . '/../Models/LoginModel.php';
+require_once __DIR__ . '/../Models/ValidationModel.php';
 
 // Already logged in? Go to the home page of that role.
 if (!empty($_SESSION['email'])) {
@@ -27,6 +36,9 @@ $old = [
 $notice = '';
 if (($_GET['msg'] ?? '') === 'login') {
 	$notice = "Please log in first.";
+}
+if (($_GET['msg'] ?? '') === 'registered') {
+	$notice = "Registration successful. Please log in.";
 }
 if (($_GET['msg'] ?? '') === 'logout') {
 	$notice = "You have been logged out.";
@@ -70,6 +82,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 			$_SESSION['email'] = $user['email'];
 			$_SESSION['role'] = $user['role'];
 			$_SESSION['name'] = $user['firstName'] . ' ' . $user['lastName'];
+
+			// Keep this user's own researcher / participant id
+			unset($_SESSION['researcher_id'], $_SESSION['participant_id']);
+			$role = loginCleanRole($user['role']);
+			if ($role === 'researcher') {
+				$_SESSION['researcher_id'] = loginProfileId('researchers', $user);
+			}
+			if ($role === 'participant') {
+				$_SESSION['participant_id'] = loginProfileId('participants', $user);
+			}
 
 			// Remember me: keep the email for 30 days
 			if ($old['remember'] === '1') {

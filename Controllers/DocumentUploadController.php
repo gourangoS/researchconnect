@@ -1,6 +1,20 @@
 <?php 
-require "../Models/DocumentUploadModel.php";
-session_start();
+require_once __DIR__ . "/../Models/DocumentUploadModel.php";
+require_once __DIR__ . "/../Models/LoginModel.php";
+if (session_status() === PHP_SESSION_NONE) {
+	session_start();
+}
+
+// Just opening the page: show the form, then forget the old messages
+if ($_SERVER['REQUEST_METHOD'] !== "POST") {
+	require __DIR__ . '/../Views/document_upload.php';
+	foreach (['uploadStudyIdErrMsg','uploadTitleErrMsg','uploadTypeErrMsg','uploadDescriptionErrMsg','uploadFileErrMsg','uploadGlobalErrMsg',
+		'uploadSuccessMsg','oldUploadStudyId','oldUploadTitle','oldUploadType','oldUploadDescription'] as $key) {
+		unset($_SESSION[$key]);
+	}
+	return;
+}
+
 $_SESSION['uploadStudyIdErrMsg'] = "";
 $_SESSION['uploadTitleErrMsg'] = "";
 $_SESSION['uploadTypeErrMsg'] = "";
@@ -88,23 +102,23 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
 	}
 
 	    if ($hasError) {
-        header("Location: ../Views/document_upload.php");
+        header("Location: index.php?page=study-documents");
         exit();
     }
 
-    $uploadedById = $_SESSION['userId'] ?? 0;
+    $uploadedById = currentResearcherId();
 
     $filePath = moveUploadedDocument($_FILES['document_file']['tmp_name'], $fileExtension);
     if (!$filePath) {
         $_SESSION['uploadGlobalErrMsg'] = "Could not store the file, please try again";
-        header("Location: ../Views/document_upload.php");
+        header("Location: index.php?page=study-documents");
         exit();
     }
 
     $isSaved = saveDocument($studyId, $uploadedById, $documentTitle, $documentType, $description, $filePath);
     if (!$isSaved) {
         $_SESSION['uploadGlobalErrMsg'] = "Could not save the document, please try again";
-        header("Location: ../Views/document_upload.php");
+        header("Location: index.php?page=study-documents");
         exit();
     }
 
@@ -114,12 +128,12 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
 	unset($_SESSION['oldUploadDescription']);
 
 	$_SESSION['uploadSuccessMsg'] = "Document uploaded successfully";
-	header("Location: ../Views/document_upload.php");
+	header("Location: index.php?page=study-documents");
 	exit();
 }
 else {
 	$_SESSION['uploadGlobalErrMsg'] = "Something went wrong";
-	header("Location: ../Views/document_upload.php");
+	header("Location: index.php?page=study-documents");
 	exit();
 }
 ?>

@@ -1,8 +1,21 @@
 <?php 
 
-require "../Models/RegisterModel.php";
+require_once __DIR__ . "/../Models/RegisterModel.php";
 
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+	session_start();
+}
+
+// Just opening the page: show the form, then forget the old messages
+if ($_SERVER['REQUEST_METHOD'] !== "POST") {
+	require __DIR__ . '/../Views/register.php';
+	foreach (['roleErrMsg','fnameErrMsg','lnameErrMsg','emailErrMsg','passwordErrMsg','cpasswordErrMsg','termsErrMsg','globalErrMsg',
+		'oldRole','oldFname','oldLname','oldEmail','oldOrganization','oldPassword','oldConfirmPassword'] as $key) {
+		unset($_SESSION[$key]);
+	}
+	return;
+}
+
 $_SESSION['roleErrMsg'] = "";
 $_SESSION['fnameErrMsg'] = "";
 $_SESSION['lnameErrMsg'] = "";
@@ -98,13 +111,13 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
 	}
 
 	if ($hasError) {
-		header("Location: RegisterIndexController.php");
+		header("Location: index.php?page=register");
 		exit();
 	}
 
 	if (emailExists($email)) {
 		$_SESSION['emailErrMsg'] = "This email is already registered";
-		header("Location: RegisterIndexController.php");
+		header("Location: index.php?page=register");
 		exit();
 	}
 
@@ -118,18 +131,18 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
 		unset($_SESSION['oldPassword']);
 		unset($_SESSION['oldConfirmPassword']);
 
-		#header("Location: LoginIndexController.php");
+		header("Location: index.php?page=login&msg=registered");
 		exit();
 	}
 	else {
 		$_SESSION['globalErrMsg'] = "Registration failed, please try again";
-		header("Location: RegisterIndexController.php");
+		header("Location: index.php?page=register");
 		exit();
 	}
 }
 else {
 	$_SESSION['globalErrMsg'] = "Something went wrong";
-	header("Location: RegisterIndexController.php");
+	header("Location: index.php?page=register");
 	exit();
 }
 ?>

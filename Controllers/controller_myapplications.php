@@ -5,7 +5,16 @@ class MyApplicationsController
 {
     public function index(): void
     {
-        $participant = getParticipant();
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+
+     
+        if (!isset($_SESSION['participant_id'])) {
+            $_SESSION['participant_id'] = 1;
+        }
+
+        $participant = getParticipant((int)$_SESSION['participant_id']);
 
         if (!$participant) {
             die('Participant not found in database.');
