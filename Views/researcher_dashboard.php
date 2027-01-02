@@ -16,7 +16,7 @@
 
       <!-- Left column: Form 5 -->
       <div class="forms">
-        <form class="card validate-form" action="ResearcherDashboardController.php" method="post" novalidate>
+        <form class="card validate-form" action="index.php?page=researcher-dashboard" method="post" novalidate>
           <p class="meta">Form 5 | Researcher Dashboard | 4 inputs</p>
           <h2>Message participants</h2>
 

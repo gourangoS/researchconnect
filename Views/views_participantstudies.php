@@ -45,7 +45,7 @@
                     </div>
                 </div>
 
-                <a href="index.php?page=home">Log out</a>
+                <a href="Controllers/LogoutController.php">Log out</a>
 
             </div>
 

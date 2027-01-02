@@ -1,18 +1,9 @@
+<?php $title = 'Applicants'; $active = 'applicants'; include __DIR__ . '/includes/researcher_header.php'; ?>
 <?php
-    session_start();
     $applications = $_SESSION['applications'] ?? [];
     $search = $_SESSION['applicationSearch'] ?? "";
 ?>
-<!DOCTYPE html>
-<html>
-
-<head>
-    <meta charset="utf-8">
-    <title>Applicant Decision - ResearchConnect</title>
-    <link rel="stylesheet" href="study_approval.css">
-</head>
-
-<body class="applicant-page">
+<div class="applicant-page">
 
     <header id="applicantHeader">
         <div id="headerIcon">👥</div>
@@ -26,7 +17,7 @@
 
     <main id="applicantMain">
 
-        <form id="applicantForm" action="../Controllers/ApplicantsController.php" method="post" onsubmit="return applicant_validation()" novalidate>
+        <form id="applicantForm" action="index.php?page=applicants" method="post" onsubmit="return applicant_validation()" novalidate>
 
             <div id="formHeader">
                 <h2>Applicant Decision Form</h2>
@@ -85,7 +76,7 @@
             <div id="applicationHeader">
                 <h2 id="applicationTitle">Recent Applications</h2>
 
-                <form id="searchForm" action="../Controllers/ApplicantsIndexController.php" method="post">
+                <form id="searchForm" action="index.php?page=applicants" method="post">
                     <input type="text" id="searchBox" name="search" placeholder="🔍 Search..." value="<?php echo $search; ?>">
                     <input type="submit" id="filterButton" value="⏷ Filter">
                 </form>
@@ -133,9 +124,5 @@
         </div>
 
     </main>
-
-    <script src="script.js"></script>
-
-</body>
-
-</html>
+</div>
+<?php include __DIR__ . '/includes/researcher_footer.php'; ?>

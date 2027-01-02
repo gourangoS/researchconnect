@@ -1,12 +1,9 @@
-<?php
-   session_start();
-?>
 <!DOCTYPE html>
 <html>
 
 <head>
     <title>Register - ResearchConnect</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="Views/style.css">
 </head>
 <body class="register-page">
 
@@ -16,7 +13,7 @@
 
     <p id="description">Join the ResearchConnect community. It is free to get started</p>
 
-    <form id="registerForm" action="../Controllers/RegisterController.php" method="POST" onsubmit="return registerValidation()"  novalidate>
+    <form id="registerForm" action="index.php?page=register" method="POST" onsubmit="return registerValidation()"  novalidate>
 
         <div class="role">
 
@@ -136,13 +133,13 @@
 
     </form>
 
-    <p class="login_link">Already have an account? <a href="../Controllers/LoginIndexController.php">Login here</a></p>
+    <p class="login_link">Already have an account? <a href="index.php?page=login">Login here</a></p>
 
     <p id="instraction">* Required fields. We only use your details to support your research experience.</p>
 
 
 
-    <script src="script.js"></script>
+    <script src="Views/script.js"></script>
 
 </body>
 

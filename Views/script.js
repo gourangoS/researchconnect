@@ -1,4 +1,3 @@
-
 function applicant_validation() {
     const applicantId = document.getElementById("applicant_id").value;
     const studyId = document.getElementById("study_id").value;
@@ -551,13 +550,10 @@ function normalizeText(value) {
 
 function getStudyReward(card) {
     const text = card.querySelector('.study-meta')?.textContent || '';
-    const numbers = text.match(/\d[\d,]*/g);
+    const rewardPart = text.split('·')[1] || '';
+    const match = rewardPart.match(/\d[\d,]*/);
 
-    if (!numbers) {
-        return 0;
-    }
-
-    return Number(numbers[0].replace(/,/g, ''));
+    return match ? Number(match[0].replace(/,/g, '')) : 0;
 }
 
 function applyStudyFilters() {
@@ -594,12 +590,12 @@ function applyStudyFilters() {
             show = false;
         }
 
-        if (compensation === 'under ৳500' && reward >= 500) {
+        if ((compensation === 'under500' || compensation === 'under ৳500') && reward >= 500) {
             show = false;
         }
 
         if (
-            compensation === '৳500–৳1,000' &&
+            (compensation === '500to1000' || compensation === '৳500–৳1,000') &&
             (reward < 500 || reward > 1000)
         ) {
             show = false;

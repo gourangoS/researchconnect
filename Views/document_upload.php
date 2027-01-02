@@ -1,15 +1,5 @@
-<?php
-    session_start();
-?>
-<!DOCTYPE html>
-<html>
-
-<head>
-    <title>Document Upload - ResearchConnect</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-
-<body class="upload-page">
+<?php $title = 'Study documents'; $active = 'study-documents'; include __DIR__ . '/includes/researcher_header.php'; ?>
+<div class="upload-page">
 
     <h1 id="uploadHeading">Study Document Upload</h1>
 
@@ -17,7 +7,7 @@
         Upload your research documents for the selected study.
     </p>
 
-    <form id="uploadForm" action="../Controllers/DocumentUploadController.php" method="post" enctype="multipart/form-data" onsubmit="return document_upload_validation()" novalidate> <!-- onsubmit="return document_upload_validation()"-->
+    <form id="uploadForm" action="index.php?page=study-documents" method="post" enctype="multipart/form-data" onsubmit="return document_upload_validation()" novalidate> <!-- onsubmit="return document_upload_validation()"-->
 
         <span style="color:green;"><?php echo $_SESSION['uploadSuccessMsg'] ?? ""; ?></span>
         <span style="color:red;"><?php echo $_SESSION['uploadGlobalErrMsg'] ?? ""; ?></span>

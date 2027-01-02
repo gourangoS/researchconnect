@@ -8,7 +8,7 @@
 
       <!-- Left column: Form 1 -->
       <div class="forms">
-        <form class="card validate-form" action="LoginController.php" method="post" novalidate>
+        <form class="card validate-form" action="index.php?page=login" method="post" novalidate>
           <p class="meta">Form 1 | Login | 4 inputs</p>
           <h2>Login</h2>
 

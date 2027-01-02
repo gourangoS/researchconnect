@@ -38,14 +38,14 @@
                 </p>
 
                 <div class="user-box">
-                    <span class="avatar">FR</span>
+                    <span class="avatar"><?= htmlspecialchars($initials) ?></span>
                     <div>
-                        <strong>Dr. Farhana Rahman</strong>
+                        <strong><?= htmlspecialchars($researcher['name']) ?></strong>
                         <span class="muted">Researcher</span>
                     </div>
                 </div>
 
-                <a href="index.php?page=login">Log out</a>
+                <a href="Controllers/LogoutController.php">Log out</a>
             </div>
         </aside>
 
@@ -186,14 +186,14 @@
                                 <div>
                                     <label for="lead">Lead researcher</label>
                                     <input id="lead" name="lead"
-                                           value="<?= htmlspecialchars($old['lead'] ?? 'Dr. Farhana Rahman') ?>">
+                                           value="<?= htmlspecialchars($old['lead'] ?? $researcher['name']) ?>">
                                     <small class="error" id="leadError"><?= htmlspecialchars($errors['lead'] ?? '') ?></small>
                                 </div>
 
                                 <div>
                                     <label for="contactEmail">Contact email *</label>
                                     <input type="email" id="contactEmail" name="contact"
-                                           value="<?= htmlspecialchars($old['contact'] ?? 'farhana.rahman@aiub.edu') ?>">
+                                           value="<?= htmlspecialchars($old['contact'] ?? $researcher['email']) ?>">
                                     <small class="error" id="contactEmailError"><?= htmlspecialchars($errors['contactEmail'] ?? '') ?></small>
                                 </div>
                             </div>
@@ -266,10 +266,10 @@
 
                         <div class="form-card">
                             <h3>Study owner</h3>
-                            <p><strong>Dr. Farhana Rahman</strong></p>
+                            <p><strong><?= htmlspecialchars($researcher['name']) ?></strong></p>
                             <p class="muted">
-                                American International University-Bangladesh (AIUB)<br>
-                                Department of Psychology
+                                <?= htmlspecialchars($researcher['university'] ?? '') ?><br>
+                                <?= htmlspecialchars($researcher['department'] ?? '') ?>
                             </p>
                             <p class="muted">
                                 You can add co-researchers after publishing.

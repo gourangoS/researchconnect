@@ -10,7 +10,7 @@
       <div class="forms">
 
         <!-- Form 3: add a co-researcher (CREATE) -->
-        <form class="card validate-form" action="CoResearchersController.php" method="post" novalidate>
+        <form class="card validate-form" action="index.php?page=co-researchers" method="post" novalidate>
           <input type="hidden" name="action" value="add">
           <p class="meta">Form 3 | Co-researchers | 4 inputs</p>
           <h2>Add co-researcher</h2>
@@ -45,7 +45,7 @@
         </form>
 
         <!-- Form 4: change access (UPDATE) -->
-        <form class="card validate-form" action="CoResearchersController.php" method="post" novalidate>
+        <form class="card validate-form" action="index.php?page=co-researchers" method="post" novalidate>
           <input type="hidden" name="action" value="update">
           <p class="meta">Form 4 | Co-researchers | 4 inputs</p>
           <h2>Change access</h2>
@@ -109,7 +109,7 @@
                     <td><?php echo h($person['study_title']); ?></td>
                     <td><span class="badge"><?php echo h($person['access_level']); ?></span></td>
                     <td>
-                      <form action="CoResearchersController.php" method="post" class="delete-form" data-confirm="Delete <?php echo h($person['name']); ?>?">
+                      <form action="index.php?page=co-researchers" method="post" class="delete-form" data-confirm="Delete <?php echo h($person['name']); ?>?">
                         <input type="hidden" name="action" value="delete">
                         <input type="hidden" name="id" value="<?php echo (int)$person['id']; ?>">
                         <button type="submit" class="btn-danger">Delete</button>

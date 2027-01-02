@@ -98,7 +98,7 @@ $showWithdrawn = isset($_GET['withdrawn']);
 
             </div>
 
-            <a href="index.php?page=login">Log out</a>
+            <a href="Controllers/LogoutController.php">Log out</a>
 
         </div>
 
